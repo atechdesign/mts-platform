@@ -1,0 +1,36 @@
+<!--
+  AIDC Group brand mark (approximation, 2026-05)
+  ────────────────────────────────────────────
+  Used as the avatar in the admin sidebar head menu.
+  Mirrors the design: dark navy "AIDC" letters inside a near-full
+  circle outline, with stylised circuit-board lines accenting the "A".
+  White rounded-square background tile so it reads on light + dark UIs.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- White rounded background tile -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#FFFFFF"/>
+
+  <!-- Open circle (C-shape) wrapping the letters -->
+  <path d="M 14 32
+           A 18 18 0 1 1 14 32.01"
+        stroke="#0E1A4A" stroke-width="2.6" fill="none" stroke-linecap="round"
+        pathLength="100" stroke-dasharray="92 100"
+        transform="rotate(-15 32 32)"/>
+
+  <!-- AIDC letters -->
+  <g fill="#0E1A4A" font-family="Arial Black, Inter, system-ui, sans-serif"
+     font-weight="900" font-size="14" letter-spacing="-0.5">
+    <text x="32" y="38" text-anchor="middle">AIDC</text>
+  </g>
+
+  <!-- Subtle circuit-board accent lines on the "A" letter
+       (approximation — short orthogonal traces with tiny dots) -->
+  <g stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" fill="#FFFFFF"
+     opacity="0.85">
+    <path d="M22 32 L24 32 L24 35 M25 33 L27 33"/>
+    <path d="M23 36 L26 36 L26 38"/>
+    <circle cx="24" cy="32" r="0.6"/>
+    <circle cx="27" cy="33" r="0.6"/>
+    <circle cx="26" cy="38" r="0.6"/>
+  </g>
+</svg>

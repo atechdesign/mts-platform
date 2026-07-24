@@ -1,0 +1,1106 @@
+[
+  {
+    "route": "/",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/government-revenue",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/company-management",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/concession-project",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/digital-map",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/quota-management",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/resource-calculation",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/mineral-sales-declaration",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/mineral-quality",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": true
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/machinery-tracking",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/heavy-machinery",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": false
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/e-permit",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "route": "/checkpoint-officer",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": false
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/export-tracking",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": false
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/iot-monitoring",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": false
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/staff-management",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/attendance-ot",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/kpi-dashboard",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/incentive-system",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": false
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/reports",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": true
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": false
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/gps-integration",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/weighbridge-integration",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/customs-integration",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  },
+  {
+    "route": "/iot-devices",
+    "enabled": true,
+    "roles": [
+      {
+        "roleId": "super_admin",
+        "enabled": true
+      },
+      {
+        "roleId": "admin",
+        "enabled": true
+      },
+      {
+        "roleId": "manager",
+        "enabled": true
+      },
+      {
+        "roleId": "officer",
+        "enabled": true
+      },
+      {
+        "roleId": "viewer",
+        "enabled": true
+      },
+      {
+        "roleId": "asset_director",
+        "enabled": false
+      },
+      {
+        "roleId": "tax_director",
+        "enabled": true
+      },
+      {
+        "roleId": "geology_director",
+        "enabled": true
+      },
+      {
+        "roleId": "company_user",
+        "enabled": false
+      },
+      {
+        "roleId": "gov",
+        "enabled": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+# Resource-calculation MOVEMENT flow (AI-267) — ໂມດູນຕິດຕາມການເຄື່ອນຍ້າຍແຮ່ທາດ.
+#
+# The admin portal keeps consuming the richer /api/calculations surface. This
+# fragment documents the COMPANY-facing contract only: the collapsed 3-status
+# read that the portal (AI-269) consumes. Scope is bound to the authenticated
+# companyId (mts_auth), never a URL/query param.
+#
+# The trigger (ອອກໜັງສືແຈ້ງຈຳໜ່າຍ → auto-create calc in awaiting_calculation) is a
+# server-side side effect of POST /api/mineral-quality-control/requests/{id}/issue-document
+# (durable outbox, idempotent) — it is not a separately-callable endpoint.
+#
+# Assemble with:  node --import tsx scripts/assemble-openapi.ts
+paths:
+  /resource-calculations:
+    get:
+      operationId: listCompanyResourceCalculations
+      tags: [resource-calculations]
+      summary: List the caller company's resource-calculation movement records
+      description: |
+        Returns the resource-calculation (ໜັງສືຄິດໄລ່ຄ່າຊັບພະຍາກອນ) movement records
+        for the AUTHENTICATED company. Company scope is derived from the caller's
+        `companyId` claim — a company user can only ever read its own records, and
+        the internal per-department signature steps are never exposed. Each record
+        is collapsed to one of three company-facing statuses
+        (`awaiting_calculation` → `pending_payment` → `issued`). A government
+        support user may pass `companyId` to inspect a single company.
+      parameters:
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [company]
+          description: Reserved; the effective scope is always the caller's company.
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Government-only override to inspect one company's records.
+      responses:
+        "200":
+          description: Company-facing resource-calculation records
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, data]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CompanyResourceCalculation"
+        "400":
+          description: Company scope could not be resolved from the caller
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: { type: string }
+                  code:
+                    type: string
+                    enum: [COMPANY_SCOPE_REQUIRED]
+        "401":
+          description: Missing or invalid Bearer token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: { type: string }
+schemas:
+  CompanyResourceCalculationStatus:
+    type: string
+    description: |
+      The only statuses a company user ever sees. The richer admin state machine
+      (pending_officer / pending_section_head / pending_director /
+      pending_commitment_approval / pending_permit / approved …) is collapsed onto
+      these so the portal cannot infer which ກົມ is signing.
+    enum:
+      - awaiting_calculation # ລໍຖ້າຄິດໄລ່ຄ່າຊັບພະຍາກອນ
+      - pending_payment      # ລໍຖ້າຊຳລະ (ສະແກນຈ່າຍ)
+      - issued               # ອອກໃບຢັ້ງຢືນ ແລະ ໜັງສືເຄື່ອນຍ້າຍແລ້ວ
+      - rejected             # ຖືກປະຕິເສດ
+  CompanyResourceCalculation:
+    type: object
+    required: [id, status, statusLabel, payable]
+    properties:
+      id:
+        type: string
+        description: Calculation id (MQC-sourced records are `CALC-MQC-<mqcRequestId>`).
+      companyId:
+        type: integer
+        nullable: true
+      mineral:
+        type: string
+        nullable: true
+      quantity:
+        type: string
+        nullable: true
+      status:
+        $ref: "#/components/schemas/CompanyResourceCalculationStatus"
+      statusLabel:
+        type: string
+        description: Lao label for the collapsed status.
+      createdAt:
+        type: string
+        format: date-time
+        nullable: true
+      calculationDocumentNumber:
+        type: string
+        nullable: true
+      commitmentCertificateNumber:
+        type: string
+        nullable: true
+        description: Present only once the record reaches `issued`.
+      payable:
+        type: boolean
+        description: True only in `pending_payment` — the company may scan the QR to pay.

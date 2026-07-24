@@ -1,0 +1,1252 @@
+paths:
+  # ── Generic App Notifications (notifications.ts) ───────────────────────────
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [notifications]
+      summary: List notifications
+      description: |
+        Returns the latest 100 notifications, optionally filtered by recipient
+        email, role, and read status. Recipient filters match either the
+        explicit recipient or rows with no recipient set.
+      parameters:
+        - in: query
+          name: email
+          required: false
+          schema:
+            type: string
+            format: email
+        - in: query
+          name: role
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: unread
+          required: false
+          description: When set to "true", returns only unread notifications.
+          schema:
+            type: string
+            enum: ["true", "false"]
+      responses:
+        "200":
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      operationId: createNotification
+      tags: [notifications]
+      summary: Create a notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NotificationCreateInput"
+      responses:
+        "201":
+          description: Notification created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notification"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/{id}/read:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: markNotificationRead
+      tags: [notifications]
+      summary: Mark a notification as read
+      responses:
+        "200":
+          description: Marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required: [success]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/read-all:
+    post:
+      operationId: markAllNotificationsRead
+      tags: [notifications]
+      summary: Mark all notifications as read
+      description: |
+        Marks all notifications as read. Optionally scoped by email or role.
+        When neither is provided, ALL notifications are marked as read.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                role:
+                  type: string
+      responses:
+        "200":
+          description: Marked as read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required: [success]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    delete:
+      operationId: deleteNotification
+      tags: [notifications]
+      summary: Delete a notification
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  deleted:
+                    type: integer
+                    nullable: true
+                required: [success]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  # ── Notification Logs ──────────────────────────────────────────────────────
+  /notifications/logs:
+    get:
+      operationId: listNotificationLogs
+      tags: [notifications]
+      summary: List notification delivery logs
+      description: |
+        Returns notification delivery logs (email/SMS), optionally filtered by
+        company, channel, trigger source, and a sent-at date range. Results are
+        ordered by sent_at DESC and capped at 500 (default 200).
+      parameters:
+        - in: query
+          name: companyId
+          required: false
+          schema:
+            type: integer
+        - in: query
+          name: channel
+          required: false
+          schema:
+            type: string
+            enum: [email, sms, all]
+        - in: query
+          name: triggeredBy
+          required: false
+          schema:
+            type: string
+            enum: [auto, manual, system, all]
+        - in: query
+          name: from
+          required: false
+          description: ISO date or timestamp (inclusive lower bound on sent_at).
+          schema:
+            type: string
+        - in: query
+          name: to
+          required: false
+          description: ISO date (inclusive upper bound — extended to 23:59:59 of that day).
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          description: Max rows to return (default 200, hard cap 500).
+          schema:
+            type: integer
+            default: 200
+            maximum: 500
+      responses:
+        "200":
+          description: Notification logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NotificationLog"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  # ── Billing Notices ────────────────────────────────────────────────────────
+  /notifications/billing-notices:
+    get:
+      operationId: listBillingNotices
+      tags: [notifications]
+      summary: List billing notices
+      description: |
+        Returns billing notices ordered by created_at DESC, optionally scoped
+        to a single company.
+      parameters:
+        - in: query
+          name: companyId
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of billing notices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BillingNotice"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      operationId: createBillingNotice
+      tags: [notifications]
+      summary: Create a billing notice
+      description: |
+        Creates a new billing notice. The server assigns/normalizes the
+        official document number, initializes the workflow, and also writes
+        a simulated email notification log entry.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillingNoticeCreateInput"
+      responses:
+        "201":
+          description: Billing notice created with simulated email send + log
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notice:
+                    $ref: "#/components/schemas/BillingNotice"
+                  emailStatus:
+                    type: string
+                    enum: [sent, failed]
+                  log:
+                    $ref: "#/components/schemas/NotificationLog"
+                required: [notice, emailStatus, log]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/billing-notices/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    patch:
+      operationId: updateBillingNotice
+      tags: [notifications]
+      summary: Update a billing notice
+      description: |
+        Patches an existing billing notice. Workflow state, certificate
+        number, and certificate date may be derived/auto-generated when the
+        workflow transitions to `approved`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillingNoticeUpdateInput"
+      responses:
+        "200":
+          description: Updated billing notice
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notice:
+                    $ref: "#/components/schemas/BillingNotice"
+                required: [notice]
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/resend:
+    post:
+      operationId: resendBillingNotice
+      tags: [notifications]
+      summary: Resend a billing notice via email and/or SMS
+      description: |
+        Simulates resending a billing notice through one or both channels
+        and writes a log entry for each attempt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                noticeId:
+                  type: string
+                channel:
+                  type: string
+                  enum: [email, sms, both]
+                staffName:
+                  type: string
+                  nullable: true
+              required: [noticeId, channel]
+      responses:
+        "200":
+          description: Resend results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sent:
+                    type: integer
+                  logs:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/NotificationLog"
+                required: [sent, logs]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/run-check:
+    post:
+      operationId: runNotificationDueDateCheck
+      tags: [notifications]
+      summary: Run the billing-notice due-date check
+      description: |
+        Scans pending billing notices and triggers SMS reminders for any
+        whose due date is within the next three days (inclusive of today).
+        Each triggered reminder is written to the notification logs.
+      responses:
+        "200":
+          description: Check completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationDueDateCheckResult"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /notifications/stats:
+    get:
+      operationId: getNotificationStats
+      tags: [notifications]
+      summary: Get aggregate notification + billing notice stats
+      description: |
+        Returns aggregate counts across notification_logs and billing_notices
+        (totals, per-channel sent, failed, pending notices).
+      responses:
+        "200":
+          description: Aggregate stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationStats"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  # ── Notifications Sync (notifications-sync.ts) ─────────────────────────────
+  /notifications/unread-counts:
+    get:
+      operationId: getNotificationUnreadCounts
+      tags: [notifications]
+      summary: Get unread counts per module
+      description: |
+        Returns unread row counts for the sidebar badge in each module the
+        FE surfaces (calculations, permits/mineral movements). On error,
+        the endpoint returns `{ calculations: 0, permits: 0 }` with status
+        200 to avoid breaking the badge.
+      responses:
+        "200":
+          description: Unread counts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationUnreadCountsResponse"
+
+  /notifications/calculations/{id}/mark-read:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    post:
+      operationId: markCalculationNotificationRead
+      tags: [notifications]
+      summary: Mark a calculation as read
+      description: Marks a single calculation row as read. Idempotent.
+      responses:
+        "200":
+          description: Marked as read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationMarkReadResponse"
+        "404":
+          description: Calculation not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationStatusError"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationStatusError"
+
+  /notifications/permits/{id}/mark-read:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: markPermitNotificationRead
+      tags: [notifications]
+      summary: Mark a permit request as read
+      description: Marks a single permit_request (mineral movement) row as read. Idempotent.
+      responses:
+        "200":
+          description: Marked as read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationMarkReadResponse"
+        "400":
+          description: Invalid id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationStatusError"
+        "404":
+          description: Permit not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationStatusError"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationStatusError"
+
+  # ── Sync (sync.ts) ─────────────────────────────────────────────────────────
+  /sync:
+    post:
+      operationId: runDataSync
+      tags: [sync]
+      summary: Trigger a LaoFIDA sync job
+      description: |
+        Starts a LaoFIDA sync job (tax-pay-info, smarttax, or both). Returns
+        immediately while the job runs asynchronously in the background.
+        Use `GET /sync/{id}` to poll progress for an individual job.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SyncTriggerInput"
+      responses:
+        "200":
+          description: Sync started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncTriggerResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    get:
+      operationId: getSyncStatus
+      tags: [sync]
+      summary: Get current sync status and recent history
+      description: |
+        Returns whether any sync job is currently running along with the
+        last 20 sync job log entries.
+      responses:
+        "200":
+          description: Sync status with history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncStatusResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /sync/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      operationId: getSyncJob
+      tags: [sync]
+      summary: Get a single sync job for polling
+      responses:
+        "200":
+          description: Sync job
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncJob"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+schemas:
+  # ── Generic App Notifications ──────────────────────────────────────────────
+  Notification:
+    type: object
+    properties:
+      id:
+        type: integer
+      type:
+        type: string
+        nullable: true
+      titleLo:
+        type: string
+        nullable: true
+      titleEn:
+        type: string
+        nullable: true
+      messageLo:
+        type: string
+        nullable: true
+      messageEn:
+        type: string
+        nullable: true
+      recipientEmail:
+        type: string
+        format: email
+        nullable: true
+      recipientRole:
+        type: string
+        nullable: true
+      link:
+        type: string
+        nullable: true
+      actorName:
+        type: string
+        nullable: true
+      entityId:
+        type: string
+        nullable: true
+      isRead:
+        oneOf:
+          - type: boolean
+          - type: string
+            enum: ["true", "false"]
+        description: Stored as string in DB ("true"/"false"); some rows may surface as boolean.
+      createdAt:
+        type: string
+        format: date-time
+    required:
+      - id
+      - createdAt
+  NotificationCreateInput:
+    type: object
+    properties:
+      type:
+        type: string
+      titleLo:
+        type: string
+      titleEn:
+        type: string
+      messageLo:
+        type: string
+      messageEn:
+        type: string
+      recipientEmail:
+        type: string
+        format: email
+        nullable: true
+      recipientRole:
+        type: string
+        nullable: true
+      link:
+        type: string
+        nullable: true
+      actorName:
+        type: string
+        nullable: true
+      entityId:
+        type: string
+        nullable: true
+
+  # ── Notification Logs ──────────────────────────────────────────────────────
+  NotificationLog:
+    type: object
+    properties:
+      id:
+        type: string
+      noticeId:
+        type: string
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      channel:
+        type: string
+        enum: [email, sms]
+      recipient:
+        type: string
+      status:
+        type: string
+        enum: [sent, failed]
+      triggeredBy:
+        type: string
+        enum: [auto, manual, system]
+      sentAt:
+        type: string
+        format: date-time
+      message:
+        type: string
+    required:
+      - id
+      - noticeId
+      - companyId
+      - companyName
+      - channel
+      - recipient
+      - status
+      - triggeredBy
+      - sentAt
+      - message
+
+  # ── Billing Notices ────────────────────────────────────────────────────────
+  BillingNotice:
+    type: object
+    properties:
+      id:
+        type: string
+        nullable: true
+        description: Normalized official document number (e.g. "00001/26-MTS-SPD/NOT").
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      tin:
+        type: string
+      email:
+        type: string
+      phone:
+        type: string
+      type:
+        type: string
+        enum: [concession, fund]
+      issueDate:
+        type: string
+        format: date
+      dueDate:
+        type: string
+        format: date
+      amountLAK:
+        type: number
+      status:
+        type: string
+        enum: [pending, paid, overdue]
+      demandDate:
+        type: string
+        format: date
+        nullable: true
+      workflowStatus:
+        type: string
+        enum: [issued, sent_to_taxris, paid_pending_approval, approved]
+      workflowSteps:
+        type: array
+        items:
+          $ref: "#/components/schemas/BillingNoticeWorkflowStep"
+      currentStepIndex:
+        type: integer
+      formSnapshot:
+        $ref: "#/components/schemas/BillingNoticeFormSnapshot"
+      taxrisTrackingNumber:
+        type: string
+        nullable: true
+      taxrisStatus:
+        type: string
+        enum: [pending, paid]
+        nullable: true
+      taxrisPaidAt:
+        type: string
+        format: date-time
+        nullable: true
+      taxrisPaymentRef:
+        type: string
+        nullable: true
+      approvalComment:
+        type: string
+        nullable: true
+      approvedBy:
+        type: string
+        nullable: true
+      approvedAt:
+        type: string
+        format: date-time
+        nullable: true
+      certificateNumber:
+        type: string
+        nullable: true
+      certificateDate:
+        type: string
+        format: date
+        nullable: true
+    required:
+      - companyId
+      - companyName
+      - tin
+      - email
+      - phone
+      - type
+      - issueDate
+      - dueDate
+      - amountLAK
+      - status
+      - workflowStatus
+      - workflowSteps
+      - currentStepIndex
+      - formSnapshot
+
+  BillingNoticeWorkflowStep:
+    type: object
+    properties:
+      key:
+        type: string
+        enum:
+          - issue_notice
+          - send_taxris
+          - confirm_payment
+          - approve_certificate
+      titleLo:
+        type: string
+      titleEn:
+        type: string
+      statusType:
+        type: string
+        enum: [completed, pending, waiting]
+      completedAt:
+        type: string
+        format: date-time
+        nullable: true
+      comment:
+        type: string
+        nullable: true
+    required:
+      - key
+      - titleLo
+      - titleEn
+      - statusType
+
+  BillingNoticeFormSnapshot:
+    type: object
+    properties:
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      concessionName:
+        type: string
+      area:
+        type: string
+      minerals:
+        type: string
+      province:
+        type: string
+      district:
+        type: string
+        nullable: true
+      village:
+        type: string
+        nullable: true
+      tin:
+        type: string
+      issueDate:
+        type: string
+        format: date
+      dueDate:
+        type: string
+        format: date
+      paymentWindowDays:
+        type: integer
+      previewDocumentNumber:
+        type: string
+        nullable: true
+      previewIssueDate:
+        type: string
+        format: date
+        nullable: true
+      baseAmountLAK:
+        type: number
+      penaltyLAK:
+        type: number
+      amountLAK:
+        type: number
+      concession:
+        nullable: true
+        allOf:
+          - $ref: "#/components/schemas/BillingNoticeConcessionSnapshot"
+      fund:
+        nullable: true
+        allOf:
+          - $ref: "#/components/schemas/BillingNoticeFundSnapshot"
+    required:
+      - companyId
+      - companyName
+      - concessionName
+      - area
+      - minerals
+      - province
+      - tin
+      - issueDate
+      - dueDate
+      - paymentWindowDays
+      - baseAmountLAK
+      - penaltyLAK
+      - amountLAK
+
+  BillingNoticeConcessionSnapshot:
+    type: object
+    properties:
+      areaHa:
+        type: number
+      ratePerHaUSD:
+        type: number
+      years:
+        type: number
+      customRateUSD:
+        type: number
+        nullable: true
+    required:
+      - areaHa
+      - ratePerHaUSD
+      - years
+
+  BillingNoticeFundSnapshot:
+    type: object
+    properties:
+      rows:
+        type: array
+        items:
+          $ref: "#/components/schemas/BillingNoticeFundRow"
+    required:
+      - rows
+
+  BillingNoticeFundRow:
+    type: object
+    properties:
+      key:
+        type: string
+      lo:
+        type: string
+      en:
+        type: string
+      lak:
+        type: number
+    required:
+      - key
+      - lo
+      - en
+      - lak
+
+  BillingNoticeCreateInput:
+    type: object
+    properties:
+      id:
+        type: string
+        nullable: true
+        description: Optional; server will (re)normalize or auto-generate the official number.
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      tin:
+        type: string
+      email:
+        type: string
+      phone:
+        type: string
+      type:
+        type: string
+        enum: [concession, fund]
+      issueDate:
+        type: string
+        format: date
+      dueDate:
+        type: string
+        format: date
+      amountLAK:
+        type: number
+      status:
+        type: string
+        enum: [pending, paid, overdue]
+      demandDate:
+        type: string
+        format: date
+        nullable: true
+      workflowStatus:
+        type: string
+        enum: [issued, sent_to_taxris, paid_pending_approval, approved]
+        nullable: true
+      workflowSteps:
+        type: array
+        nullable: true
+        items:
+          $ref: "#/components/schemas/BillingNoticeWorkflowStep"
+      currentStepIndex:
+        type: integer
+        nullable: true
+      formSnapshot:
+        nullable: true
+        allOf:
+          - $ref: "#/components/schemas/BillingNoticeFormSnapshot"
+      taxrisTrackingNumber:
+        type: string
+        nullable: true
+      taxrisStatus:
+        type: string
+        enum: [pending, paid]
+        nullable: true
+      taxrisPaidAt:
+        type: string
+        format: date-time
+        nullable: true
+      taxrisPaymentRef:
+        type: string
+        nullable: true
+      approvalComment:
+        type: string
+        nullable: true
+      approvedBy:
+        type: string
+        nullable: true
+      approvedAt:
+        type: string
+        format: date-time
+        nullable: true
+      certificateNumber:
+        type: string
+        nullable: true
+      certificateDate:
+        type: string
+        format: date
+        nullable: true
+    required:
+      - companyId
+
+  BillingNoticeUpdateInput:
+    type: object
+    description: All fields optional; missing fields keep the current value.
+    properties:
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      tin:
+        type: string
+      email:
+        type: string
+      phone:
+        type: string
+      type:
+        type: string
+        enum: [concession, fund]
+      issueDate:
+        type: string
+        format: date
+      dueDate:
+        type: string
+        format: date
+      amountLAK:
+        type: number
+      status:
+        type: string
+        enum: [pending, paid, overdue]
+      demandDate:
+        type: string
+        format: date
+        nullable: true
+      workflowStatus:
+        type: string
+        enum: [issued, sent_to_taxris, paid_pending_approval, approved]
+      workflowSteps:
+        type: array
+        items:
+          $ref: "#/components/schemas/BillingNoticeWorkflowStep"
+      currentStepIndex:
+        type: integer
+      formSnapshot:
+        $ref: "#/components/schemas/BillingNoticeFormSnapshot"
+      taxrisTrackingNumber:
+        type: string
+        nullable: true
+      taxrisStatus:
+        type: string
+        enum: [pending, paid]
+        nullable: true
+      taxrisPaidAt:
+        type: string
+        format: date-time
+        nullable: true
+      taxrisPaymentRef:
+        type: string
+        nullable: true
+      approvalComment:
+        type: string
+        nullable: true
+      approvedBy:
+        type: string
+        nullable: true
+      approvedAt:
+        type: string
+        format: date-time
+        nullable: true
+      certificateNumber:
+        type: string
+        nullable: true
+      certificateDate:
+        type: string
+        format: date
+        nullable: true
+
+  # ── Aggregate stats & checks ───────────────────────────────────────────────
+  NotificationStats:
+    type: object
+    properties:
+      total:
+        type: integer
+      emailSent:
+        type: integer
+      smsSent:
+        type: integer
+      failed:
+        type: integer
+      pendingNotices:
+        type: integer
+    required:
+      - total
+      - emailSent
+      - smsSent
+      - failed
+      - pendingNotices
+
+  NotificationDueDateCheckResult:
+    type: object
+    properties:
+      checked:
+        type: integer
+      smsTriggered:
+        type: integer
+      logs:
+        type: array
+        items:
+          $ref: "#/components/schemas/NotificationLog"
+    required:
+      - checked
+      - smsTriggered
+      - logs
+
+  # ── Notifications Sync ─────────────────────────────────────────────────────
+  NotificationUnreadCounts:
+    type: object
+    properties:
+      calculations:
+        type: integer
+      permits:
+        type: integer
+    required:
+      - calculations
+      - permits
+
+  NotificationUnreadCountsResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        $ref: "#/components/schemas/NotificationUnreadCounts"
+    required:
+      - status
+      - data
+
+  NotificationMarkReadResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        type: object
+        properties:
+          id:
+            oneOf:
+              - type: integer
+              - type: string
+          is_read:
+            type: boolean
+        required:
+          - id
+          - is_read
+    required:
+      - status
+      - data
+
+  NotificationStatusError:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [error]
+      error:
+        type: string
+    required:
+      - status
+      - error
+
+  # ── Sync (LaoFIDA) ─────────────────────────────────────────────────────────
+  SyncJob:
+    type: object
+    description: Row from `laofida_sync_logs`.
+    properties:
+      id:
+        type: integer
+      jobType:
+        type: string
+      status:
+        type: string
+        description: "Common values: running, success, failed."
+      totalTins:
+        type: integer
+        nullable: true
+      processedTins:
+        type: integer
+        nullable: true
+      successCount:
+        type: integer
+        nullable: true
+      errorCount:
+        type: integer
+        nullable: true
+      errorDetails:
+        type: string
+        nullable: true
+      startedAt:
+        type: string
+        format: date-time
+      finishedAt:
+        type: string
+        format: date-time
+        nullable: true
+      triggeredBy:
+        type: string
+        nullable: true
+    required:
+      - id
+      - jobType
+      - status
+      - startedAt
+
+  SyncTriggerInput:
+    type: object
+    properties:
+      job_type:
+        type: string
+        enum: [tax-pay-info, smarttax, all]
+      mode:
+        type: string
+        enum: [incremental, full]
+        default: incremental
+    required:
+      - job_type
+
+  SyncTriggerResponse:
+    type: object
+    properties:
+      message:
+        type: string
+      job_type:
+        type: string
+        enum: [tax-pay-info, smarttax, all]
+      mode:
+        type: string
+        enum: [incremental, full]
+      started:
+        type: array
+        items:
+          type: string
+          enum: [tax-pay-info, smarttax]
+    required:
+      - message
+      - job_type
+      - mode
+      - started
+
+  SyncStatusResponse:
+    type: object
+    properties:
+      is_running:
+        type: boolean
+      current_job:
+        nullable: true
+        allOf:
+          - $ref: "#/components/schemas/SyncJob"
+      history:
+        type: array
+        items:
+          $ref: "#/components/schemas/SyncJob"
+    required:
+      - is_running
+      - history

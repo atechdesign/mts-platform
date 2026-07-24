@@ -1,0 +1,1087 @@
+paths:
+  # ─── internal-admin.ts ─────────────────────────────────────────────────────
+  /internal/attendance:
+    get:
+      tags: [admin]
+      operationId: listInternalAttendance
+      summary: List attendance records (internal)
+      parameters:
+        - in: query
+          name: staff_id
+          schema: { type: string }
+        - in: query
+          name: month
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of attendance records (data field flattened into row).
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/InternalAttendanceRow" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /internal/ot-requests:
+    get:
+      tags: [admin]
+      operationId: listInternalOtRequests
+      summary: List OT requests (internal)
+      parameters:
+        - in: query
+          name: staff_id
+          schema: { type: string }
+        - in: query
+          name: status
+          description: Pass `all` (or omit) for no status filter.
+          schema: { type: string }
+      responses:
+        "200":
+          description: OT requests sorted by created_at desc, in legacy format.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/InternalOtRequest" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    post:
+      tags: [admin]
+      operationId: createInternalOtRequest
+      summary: Create OT request (internal)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InternalOtRequestCreate" }
+      responses:
+        "201":
+          description: Created OT request (status defaults to `pending`).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalOtRequest" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /internal/ot-requests/{id}:
+    patch:
+      tags: [admin]
+      operationId: updateInternalOtRequest
+      summary: Update OT request status / approver
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Numeric id, optionally prefixed with `ot_` (e.g. `ot_42`).
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InternalOtRequestUpdate" }
+      responses:
+        "200":
+          description: Updated OT request.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalOtRequest" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /internal/kpi:
+    get:
+      tags: [admin]
+      operationId: listInternalKpi
+      summary: List KPI rows (internal)
+      parameters:
+        - in: query
+          name: staff_id
+          schema: { type: string }
+        - in: query
+          name: quarter
+          schema: { type: string }
+      responses:
+        "200":
+          description: KPI rows (data field flattened into row).
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/InternalKpiRow" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /internal/kpi/{id}:
+    patch:
+      tags: [admin]
+      operationId: updateInternalKpi
+      summary: Update KPI row (always marks `approved=true`)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Numeric id, optionally prefixed with `kpi_`.
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InternalKpiUpdate" }
+      responses:
+        "200":
+          description: Updated KPI row.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalKpiRow" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  # ─── db-admin.ts: approval-workflows ──────────────────────────────────────
+  /approval-workflows:
+    get:
+      tags: [admin]
+      operationId: listApprovalWorkflows
+      summary: List approval workflows
+      responses:
+        "200":
+          description: All approval workflows ordered by module_id, id.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ApprovalWorkflow" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    post:
+      tags: [admin]
+      operationId: createApprovalWorkflow
+      summary: Create approval workflow
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApprovalWorkflowCreate" }
+      responses:
+        "201":
+          description: Created workflow plus permission-sync report.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApprovalWorkflowWithSync" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /approval-workflows/{id}:
+    put:
+      tags: [admin]
+      operationId: updateApprovalWorkflow
+      summary: Update approval workflow
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApprovalWorkflowUpdate" }
+      responses:
+        "200":
+          description: Updated workflow plus permission-sync report.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApprovalWorkflowWithSync" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    delete:
+      tags: [admin]
+      operationId: deleteApprovalWorkflow
+      summary: Delete approval workflow
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deletion successful.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SuccessResponse" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /approval-workflows/permission-map:
+    get:
+      tags: [admin]
+      operationId: getApprovalWorkflowPermissionMap
+      summary: Static module → required-permissions map
+      responses:
+        "200":
+          description: Map of moduleId to required permission list.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowModulePermissionsMap" }
+
+  /approval-workflows/{id}/permission-check:
+    get:
+      tags: [admin]
+      operationId: checkApprovalWorkflowPermissions
+      summary: Inspect approver permissions for a workflow (read-only)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Sync report (read-only — no permissions granted).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowSyncReport" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /approval-workflows/{id}/sync-permissions:
+    post:
+      tags: [admin]
+      operationId: syncApprovalWorkflowPermissions
+      summary: Inspect and grant missing approver permissions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: "Sync report (with `granted: true`)."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkflowSyncReport" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /role-permissions/{roleName}/grant:
+    post:
+      tags: [admin]
+      operationId: grantRolePermissions
+      summary: Merge additional menu access into a role
+      parameters:
+        - in: path
+          name: roleName
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RolePermissionGrantRequest" }
+      responses:
+        "200":
+          description: Merged menu access for the role.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RolePermissionGrantResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  # ─── db-admin.ts: formulas ────────────────────────────────────────────────
+  /formulas:
+    get:
+      tags: [admin]
+      operationId: listFormulas
+      summary: List formulas
+      responses:
+        "200":
+          description: All formulas ordered by module_id, code.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Formula" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    post:
+      tags: [admin]
+      operationId: createFormula
+      summary: Create formula
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FormulaCreate" }
+      responses:
+        "201":
+          description: Created formula.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Formula" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /formulas/{id}:
+    put:
+      tags: [admin]
+      operationId: updateFormula
+      summary: Update formula
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FormulaUpdate" }
+      responses:
+        "200":
+          description: Updated formula.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Formula" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    delete:
+      tags: [admin]
+      operationId: deleteFormula
+      summary: Delete formula
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deletion successful.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SuccessResponse" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  # ─── db-admin.ts: master-data ─────────────────────────────────────────────
+  /master-data:
+    get:
+      tags: [admin]
+      operationId: listMasterData
+      summary: List master data
+      parameters:
+        - in: query
+          name: category
+          schema: { type: string }
+      responses:
+        "200":
+          description: Master data rows, optionally filtered by category.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MasterDataRow" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    post:
+      tags: [admin]
+      operationId: createMasterData
+      summary: Create master-data row
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MasterDataCreate" }
+      responses:
+        "201":
+          description: Created row.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MasterDataRow" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /master-data/{id}:
+    put:
+      tags: [admin]
+      operationId: updateMasterData
+      summary: Update master-data row
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MasterDataUpdate" }
+      responses:
+        "200":
+          description: Updated row.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MasterDataRow" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    delete:
+      tags: [admin]
+      operationId: deleteMasterData
+      summary: Delete master-data row
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deletion successful.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SuccessResponse" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  # ─── db-admin.ts: role-permissions ────────────────────────────────────────
+  /role-permissions:
+    get:
+      tags: [admin]
+      operationId: listRolePermissions
+      summary: List role permissions
+      responses:
+        "200":
+          description: All role-permission rows ordered by id.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/RolePermission" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /role-permissions/_wipe:
+    delete:
+      tags: [admin]
+      operationId: wipeRolePermissions
+      summary: Bulk-delete every role except `super_admin`
+      responses:
+        "200":
+          description: Wipe successful with deleted-row count.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RolePermissionWipeResponse" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  /role-permissions/{roleName}:
+    put:
+      tags: [admin]
+      operationId: upsertRolePermission
+      summary: Upsert role permission (insert or update by role_name)
+      parameters:
+        - in: path
+          name: roleName
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RolePermissionUpsert" }
+      responses:
+        "200":
+          description: Upserted role-permission row.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RolePermissionUpsertResult" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    delete:
+      tags: [admin]
+      operationId: deleteRolePermission
+      summary: Delete a role permission (super_admin protected)
+      parameters:
+        - in: path
+          name: roleName
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deletion successful.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SuccessResponse" }
+        "400":
+          description: super_admin is protected and cannot be deleted.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RoleDeleteProtectedError" }
+        "404":
+          description: Role not found (stale aliases cleaned from config).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorResponse" }
+        "409":
+          description: Cannot delete — users are still assigned.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RoleDeleteConflictError" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+
+  # ─── db-admin.ts: migration endpoint ──────────────────────────────────────
+  /admin/migrate-json-to-db:
+    post:
+      tags: [admin]
+      operationId: migrateJsonToDb
+      summary: Migrate JSON config files into the system_config table
+      responses:
+        "200":
+          description: Migration outcome per key.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MigrateJsonToDbResult" }
+        "500":
+          description: Migration error (partial results may be present).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MigrateJsonToDbError" }
+
+  # ─── audit-logs.ts ────────────────────────────────────────────────────────
+  /audit-logs:
+    get:
+      tags: [audit]
+      operationId: listAuditLogs
+      summary: List audit logs (paginated, with stats)
+      parameters:
+        - in: query
+          name: user_name
+          description: Case-insensitive substring match on userName OR userId.
+          schema: { type: string }
+        - in: query
+          name: date_from
+          schema: { type: string, format: date-time }
+        - in: query
+          name: date_to
+          description: If a YYYY-MM-DD value is given, end-of-day UTC is used.
+          schema: { type: string, format: date-time }
+        - in: query
+          name: module_name
+          description: Pass `all` (or omit) for no module filter.
+          schema: { type: string }
+        - in: query
+          name: action
+          description: Pass `all` (or omit) for no action filter.
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: integer, default: 1, minimum: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+      responses:
+        "200":
+          description: Paged audit-log items plus aggregate stats.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuditLogListResponse" }
+        "500": { $ref: "#/components/responses/InternalServerError" }
+    post:
+      tags: [audit]
+      operationId: createAuditLog
+      summary: Append an audit-log entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AuditLogCreate" }
+      responses:
+        "200":
+          description: Acknowledgement.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OkResponse" }
+
+schemas:
+  # ─── internal-admin schemas ───────────────────────────────────────────────
+  InternalAttendanceRow:
+    type: object
+    description: Attendance row with the JSONB `data` field flattened in.
+    properties:
+      id: { type: integer }
+      staffId: { type: string }
+      staffName: { type: string, nullable: true }
+      month: { type: string, nullable: true }
+      data:
+        type: object
+        additionalProperties: true
+        nullable: true
+      createdAt: { type: string, format: date-time, nullable: true }
+      updatedAt: { type: string, format: date-time, nullable: true }
+    additionalProperties: true
+
+  InternalOtRequest:
+    type: object
+    description: OT request in the legacy (snake_case) wire format.
+    properties:
+      id:
+        type: string
+        description: Legacy-prefixed id, e.g. `ot_123`.
+      staff_id: { type: string }
+      staff_name: { type: string, nullable: true }
+      date: { type: string }
+      hours: { type: string }
+      reason: { type: string, nullable: true }
+      status:
+        type: string
+        enum: [pending, approved, rejected]
+      approved_by: { type: string, nullable: true }
+      created_at: { type: string, format: date-time, nullable: true }
+
+  InternalOtRequestCreate:
+    type: object
+    properties:
+      staff_id: { type: string }
+      staff_name: { type: string }
+      date: { type: string }
+      hours:
+        oneOf:
+          - { type: string }
+          - { type: number }
+      reason: { type: string }
+
+  InternalOtRequestUpdate:
+    type: object
+    properties:
+      status: { type: string }
+      approved_by: { type: string }
+
+  InternalKpiRow:
+    type: object
+    description: KPI row with the JSONB `data` field flattened in.
+    properties:
+      id:
+        type: string
+        description: Legacy-prefixed id, e.g. `kpi_123`.
+      staff_id: { type: string }
+      staff_name: { type: string, nullable: true }
+      quarter: { type: string, nullable: true }
+      score: { type: string, nullable: true }
+      target: { type: string, nullable: true }
+      approved: { type: boolean }
+      approvedAt: { type: string, format: date-time, nullable: true }
+      data:
+        type: object
+        additionalProperties: true
+        nullable: true
+    additionalProperties: true
+
+  InternalKpiUpdate:
+    type: object
+    properties:
+      score:
+        oneOf:
+          - { type: string }
+          - { type: number }
+      target:
+        oneOf:
+          - { type: string }
+          - { type: number }
+      quarter: { type: string }
+
+  # ─── approval-workflow schemas ────────────────────────────────────────────
+  ApprovalWorkflow:
+    type: object
+    properties:
+      id: { type: integer }
+      moduleId: { type: string }
+      nameLao: { type: string, nullable: true }
+      nameEn: { type: string, nullable: true }
+      steps:
+        type: array
+        items: { $ref: "#/components/schemas/ApprovalWorkflowStep" }
+      isActive: { type: boolean }
+      createdAt: { type: string, format: date-time, nullable: true }
+      updatedAt: { type: string, format: date-time, nullable: true }
+
+  ApprovalWorkflowStep:
+    type: object
+    description: A single approval step (free-form — see WorkflowStep in workflowPermissions.ts).
+    properties:
+      id: { type: string }
+      staffId: { type: string, nullable: true }
+      role: { type: string, nullable: true }
+      approver: { type: string, nullable: true }
+      approverUserId: { type: string, nullable: true }
+      approverUserIds:
+        type: array
+        items: { type: string }
+        nullable: true
+      approverUsers:
+        type: array
+        items: { $ref: "#/components/schemas/ApproverUserSnapshot" }
+        nullable: true
+    additionalProperties: true
+
+  ApproverUserSnapshot:
+    type: object
+    properties:
+      id: { type: string }
+      name: { type: string }
+      email: { type: string }
+      positionName: { type: string }
+      deptName: { type: string }
+      divName: { type: string }
+      ministryName: { type: string }
+
+  ApprovalWorkflowCreate:
+    type: object
+    properties:
+      moduleId: { type: string }
+      nameLao: { type: string }
+      nameEn: { type: string }
+      steps:
+        type: array
+        items: { $ref: "#/components/schemas/ApprovalWorkflowStep" }
+      isActive: { type: boolean, default: true }
+      autoGrantPermissions:
+        type: boolean
+        description: When true, automatically grants missing approver permissions.
+
+  ApprovalWorkflowUpdate:
+    type: object
+    properties:
+      moduleId: { type: string }
+      nameLao: { type: string }
+      nameEn: { type: string }
+      steps:
+        type: array
+        items: { $ref: "#/components/schemas/ApprovalWorkflowStep" }
+      isActive: { type: boolean }
+      autoGrantPermissions: { type: boolean }
+
+  ApprovalWorkflowWithSync:
+    allOf:
+      - $ref: "#/components/schemas/ApprovalWorkflow"
+      - type: object
+        properties:
+          permissionSync:
+            allOf:
+              - $ref: "#/components/schemas/WorkflowSyncReport"
+            nullable: true
+
+  WorkflowRequiredPermission:
+    type: object
+    required: [route, actions]
+    properties:
+      route: { type: string }
+      actions:
+        type: array
+        items: { $ref: "#/components/schemas/WorkflowActionKey" }
+
+  WorkflowActionKey:
+    type: string
+    enum: [canView, canCreate, canEdit, canDelete, canApprove, canExport]
+
+  WorkflowModulePermissionsMap:
+    type: object
+    description: Static map of moduleId → required permission list.
+    additionalProperties:
+      type: array
+      items: { $ref: "#/components/schemas/WorkflowRequiredPermission" }
+
+  WorkflowApproverIssue:
+    type: object
+    properties:
+      stepIndex: { type: integer }
+      stepId: { type: string }
+      staffId: { type: string, nullable: true }
+      approverName: { type: string, nullable: true }
+      roleName: { type: string, nullable: true }
+      missing:
+        type: array
+        items:
+          type: object
+          required: [route, missingActions]
+          properties:
+            route: { type: string }
+            missingActions:
+              type: array
+              items: { $ref: "#/components/schemas/WorkflowActionKey" }
+
+  WorkflowSyncReport:
+    type: object
+    properties:
+      workflowId: { type: integer }
+      moduleId: { type: string }
+      required:
+        type: array
+        items: { $ref: "#/components/schemas/WorkflowRequiredPermission" }
+      issues:
+        type: array
+        items: { $ref: "#/components/schemas/WorkflowApproverIssue" }
+      rolesPatched:
+        type: array
+        items: { type: string }
+      granted: { type: boolean }
+
+  RolePermissionGrantRequest:
+    type: object
+    required: [grants]
+    properties:
+      grants:
+        type: array
+        items:
+          type: object
+          required: [route, actions]
+          properties:
+            route: { type: string }
+            actions:
+              type: array
+              items: { $ref: "#/components/schemas/WorkflowActionKey" }
+
+  RolePermissionGrantResponse:
+    type: object
+    properties:
+      roleName: { type: string }
+      menuAccess:
+        type: array
+        items: { $ref: "#/components/schemas/RoleMenuAccess" }
+
+  RoleMenuAccess:
+    type: object
+    properties:
+      route: { type: string }
+      canView: { type: boolean }
+      canCreate: { type: boolean }
+      canEdit: { type: boolean }
+      canDelete: { type: boolean }
+      canApprove: { type: boolean }
+      canExport: { type: boolean }
+    additionalProperties: true
+
+  # ─── formula schemas ──────────────────────────────────────────────────────
+  Formula:
+    type: object
+    properties:
+      id: { type: integer }
+      code: { type: string }
+      nameLao: { type: string, nullable: true }
+      nameEn: { type: string, nullable: true }
+      formula: { type: string }
+      variables:
+        type: array
+        items: { type: object, additionalProperties: true }
+      moduleId: { type: string }
+      description: { type: string, nullable: true }
+      isActive: { type: boolean }
+      createdAt: { type: string, format: date-time, nullable: true }
+      updatedAt: { type: string, format: date-time, nullable: true }
+
+  FormulaCreate:
+    type: object
+    properties:
+      code: { type: string }
+      nameLao: { type: string }
+      nameEn: { type: string }
+      formula: { type: string }
+      variables:
+        type: array
+        items: { type: object, additionalProperties: true }
+      moduleId: { type: string, default: quota_permit }
+      description: { type: string }
+      isActive: { type: boolean, default: true }
+
+  FormulaUpdate:
+    type: object
+    properties:
+      code: { type: string }
+      nameLao: { type: string }
+      nameEn: { type: string }
+      formula: { type: string }
+      variables:
+        type: array
+        items: { type: object, additionalProperties: true }
+      moduleId: { type: string }
+      description: { type: string }
+      isActive: { type: boolean }
+
+  # ─── master-data schemas ──────────────────────────────────────────────────
+  MasterDataRow:
+    type: object
+    properties:
+      id: { type: integer }
+      category: { type: string }
+      code: { type: string }
+      nameLao: { type: string, nullable: true }
+      nameEn: { type: string, nullable: true }
+      data:
+        type: object
+        additionalProperties: true
+        nullable: true
+      sortOrder: { type: integer }
+      isActive: { type: boolean }
+      createdAt: { type: string, format: date-time, nullable: true }
+      updatedAt: { type: string, format: date-time, nullable: true }
+
+  MasterDataCreate:
+    type: object
+    properties:
+      category: { type: string }
+      code: { type: string }
+      nameLao: { type: string }
+      nameEn: { type: string }
+      data:
+        type: object
+        additionalProperties: true
+      sortOrder: { type: integer, default: 0 }
+      isActive: { type: boolean, default: true }
+
+  MasterDataUpdate:
+    type: object
+    properties:
+      category: { type: string }
+      code: { type: string }
+      nameLao: { type: string }
+      nameEn: { type: string }
+      data:
+        type: object
+        additionalProperties: true
+      sortOrder: { type: integer }
+      isActive: { type: boolean }
+
+  # ─── role-permission schemas ──────────────────────────────────────────────
+  RolePermission:
+    type: object
+    properties:
+      id: { type: integer }
+      roleName: { type: string }
+      displayNameLao: { type: string, nullable: true }
+      displayNameEn: { type: string, nullable: true }
+      moduleAccess:
+        type: array
+        items: { type: object, additionalProperties: true }
+      menuAccess:
+        type: array
+        items: { $ref: "#/components/schemas/RoleMenuAccess" }
+      isSystem: { type: boolean }
+      createdAt: { type: string, format: date-time, nullable: true }
+      updatedAt: { type: string, format: date-time, nullable: true }
+
+  RolePermissionUpsert:
+    type: object
+    properties:
+      displayNameLao: { type: string }
+      displayNameEn: { type: string }
+      moduleAccess:
+        type: array
+        items: { type: object, additionalProperties: true }
+      menuAccess:
+        type: array
+        items: { $ref: "#/components/schemas/RoleMenuAccess" }
+      isSystem: { type: boolean }
+
+  RolePermissionUpsertResult:
+    type: object
+    properties:
+      id: { type: integer }
+      roleName: { type: string }
+      moduleAccess:
+        type: array
+        items: { type: object, additionalProperties: true }
+      menuAccess:
+        type: array
+        items: { $ref: "#/components/schemas/RoleMenuAccess" }
+      updatedAt: { type: string, format: date-time, nullable: true }
+
+  RolePermissionWipeResponse:
+    type: object
+    properties:
+      success: { type: boolean }
+      deleted: { type: integer }
+
+  RoleDeleteProtectedError:
+    type: object
+    properties:
+      error: { type: string, description: Lao error message. }
+      errorEn: { type: string }
+
+  RoleDeleteConflictError:
+    type: object
+    properties:
+      error: { type: string }
+      errorLo: { type: string }
+      assignedUserCount: { type: integer }
+
+  # ─── migration schemas ────────────────────────────────────────────────────
+  MigrateJsonToDbResult:
+    type: object
+    properties:
+      success: { type: boolean }
+      results:
+        type: object
+        description: "Per-key migration outcome (`migrated`, `file not found`, or `error: …`)."
+        additionalProperties: { type: string }
+
+  MigrateJsonToDbError:
+    type: object
+    properties:
+      error: { type: string }
+      results:
+        type: object
+        additionalProperties: { type: string }
+
+  # ─── audit-log schemas ────────────────────────────────────────────────────
+  AuditLog:
+    type: object
+    properties:
+      id: { type: integer }
+      userId: { type: string }
+      userName: { type: string }
+      action: { type: string }
+      moduleName: { type: string }
+      moduleLabel: { type: string }
+      recordId: { type: string }
+      fieldName: { type: string }
+      oldValue: { type: string }
+      newValue: { type: string }
+      ipAddress: { type: string }
+      timestamp: { type: string, format: date-time, nullable: true }
+
+  AuditLogStats:
+    type: object
+    description: Aggregate counts computed over the most recent 5000 rows.
+    properties:
+      total: { type: integer }
+      today: { type: integer }
+      by_action:
+        type: object
+        additionalProperties: { type: integer }
+      by_module:
+        type: object
+        additionalProperties: { type: integer }
+
+  AuditLogListResponse:
+    type: object
+    properties:
+      items:
+        type: array
+        items: { $ref: "#/components/schemas/AuditLog" }
+      total: { type: integer }
+      page: { type: integer }
+      pageSize: { type: integer }
+      totalPages: { type: integer }
+      stats: { $ref: "#/components/schemas/AuditLogStats" }
+
+  AuditLogCreate:
+    type: object
+    properties:
+      user_id: { type: string }
+      user_name: { type: string }
+      action: { type: string }
+      module_name: { type: string }
+      module_label: { type: string }
+      record_id: { type: string }
+      field_name: { type: string }
+      old_value: { type: string }
+      new_value: { type: string }
+
+  # ─── shared helpers ───────────────────────────────────────────────────────
+  SuccessResponse:
+    type: object
+    properties:
+      success: { type: boolean }
+
+  OkResponse:
+    type: object
+    properties:
+      ok: { type: boolean }
+
+  ErrorResponse:
+    type: object
+    properties:
+      error: { type: string }
+      detail: { type: string }

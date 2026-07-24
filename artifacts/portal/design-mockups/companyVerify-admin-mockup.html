@@ -1,0 +1,813 @@
+<!--
+  CompanyVerify in Admin Portal — Interactive Mockup
+  ----------------------------------------------------
+  Design prototype สำหรับการย้าย companyVerify (8-step form) จาก
+  src/features/companyVerify (Next.js + MUI) เข้าสู่ admin-app (Vite + Wouter + shadcn/ui)
+  Entry point: คลิกเมนู "ຂໍ້ມູນບໍລິສັດ / Company Data" → /admin/company-management
+
+  Author: Atech Design  •  Date: 2026-05-01
+-->
+<!doctype html>
+<html lang="lo">
+<head>
+  <meta charset="utf-8" />
+  <title>MTS Admin — Company Verify Mockup</title>
+  <meta name="viewport" content="width=1440, initial-scale=1" />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+    :root {
+      --blue-700: #0f317a;
+      --blue-600: #1a4ba8;
+      --blue-50: #eef3fb;
+      --blue-100: #d8e3f5;
+      --gray-900: #0c0d0f;
+      --gray-700: #4a5163;
+      --gray-500: #727a90;
+      --gray-300: #dcdee3;
+      --gray-200: #e8eaef;
+      --gray-100: #f4f5f7;
+      --gray-50: #fafbfc;
+      --green-50: #ecfdf3;
+      --green-500: #12b76a;
+      --green-700: #027a48;
+      --amber-50: #fffaeb;
+      --amber-500: #f79009;
+      --amber-700: #b54708;
+      --red-50: #fef3f2;
+      --red-500: #f04438;
+      --red-700: #b42318;
+      --bg: #f8faff;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.1), 0 2px 4px -2px rgba(16, 24, 40, 0.06);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Lao", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--gray-900);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ───── Frame chrome ───── */
+    .browser-chrome {
+      background: #e8eaef;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--gray-300);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+    .url-bar {
+      flex: 1; padding: 6px 14px; background: white;
+      border-radius: 6px; font-family: ui-monospace, monospace;
+      font-size: 12px; color: var(--gray-700);
+      border: 1px solid var(--gray-300);
+    }
+    .frame-tag {
+      font-size: 11px; padding: 4px 10px; border-radius: 12px;
+      background: var(--blue-50); color: var(--blue-700); font-weight: 600;
+    }
+
+    /* ───── Layout shell ───── */
+    .shell { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 50px); }
+    .sidebar {
+      background: white;
+      border-right: 1px solid var(--gray-200);
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px 16px; border-bottom: 1px solid var(--gray-200); margin-bottom: 12px;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-600));
+      color: white; display: grid; place-items: center; font-weight: 700;
+    }
+    .brand-text { line-height: 1.2; }
+    .brand-text .t1 { font-weight: 700; font-size: 13px; color: var(--blue-700); }
+    .brand-text .t2 { font-size: 11px; color: var(--gray-500); }
+
+    .menu-group-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--gray-500); padding: 12px 12px 6px; font-weight: 600;
+    }
+    .menu-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: 6px; cursor: pointer;
+      color: var(--gray-700); font-size: 13px; user-select: none;
+      transition: background 0.12s;
+    }
+    .menu-item:hover { background: var(--gray-100); }
+    .menu-item.active { background: var(--blue-50); color: var(--blue-700); font-weight: 600; }
+    .menu-item .icon { width: 18px; height: 18px; flex: 0 0 18px; opacity: 0.7; }
+    .menu-item.active .icon { opacity: 1; }
+    .menu-item.sub { padding-left: 28px; font-size: 12px; }
+    .menu-item .badge {
+      margin-left: auto; padding: 1px 6px; border-radius: 8px;
+      background: var(--red-500); color: white; font-size: 10px; font-weight: 600;
+    }
+    .menu-item.broken { color: var(--red-700); position: relative; }
+    .menu-item.broken::after {
+      content: "✕"; position: absolute; right: 12px;
+      color: var(--red-500); font-size: 11px;
+    }
+
+    /* ───── Topbar ───── */
+    .topbar {
+      background: white; padding: 12px 28px; display: flex; align-items: center;
+      gap: 16px; border-bottom: 1px solid var(--gray-200); position: sticky; top: 50px; z-index: 10;
+    }
+    .breadcrumb { font-size: 13px; color: var(--gray-500); }
+    .breadcrumb b { color: var(--gray-900); }
+    .topbar-spacer { flex: 1; }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border: 1px solid var(--gray-300);
+      border-radius: 6px; background: var(--gray-50); width: 280px;
+      font-size: 12px; color: var(--gray-500);
+    }
+    .kbd {
+      font-family: ui-monospace, monospace; font-size: 10px; padding: 2px 6px;
+      background: white; border: 1px solid var(--gray-300); border-radius: 4px; color: var(--gray-700);
+    }
+
+    /* ───── Main content ───── */
+    .main { padding: 24px 28px; overflow-y: auto; }
+    .page-title {
+      font-size: 20px; font-weight: 700; color: var(--gray-900); margin: 0 0 4px;
+    }
+    .page-sub { color: var(--gray-500); font-size: 13px; margin: 0 0 20px; }
+
+    /* ───── Buttons ───── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 6px; border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.12s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--blue-700); color: white; }
+    .btn-primary:hover { background: var(--blue-600); }
+    .btn-secondary { background: white; color: var(--gray-700); border-color: var(--gray-300); }
+    .btn-secondary:hover { background: var(--gray-50); }
+    .btn-ghost { background: transparent; color: var(--gray-700); }
+    .btn-ghost:hover { background: var(--gray-100); }
+
+    /* ───── Tables ───── */
+    .card {
+      background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .card-title { font-size: 15px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 10px 16px; font-weight: 600; color: var(--gray-500);
+         background: var(--gray-50); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { padding: 12px 16px; border-top: 1px solid var(--gray-100); }
+    tr.row-clickable { cursor: pointer; transition: background 0.1s; }
+    tr.row-clickable:hover { background: var(--gray-50); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600;
+    }
+    .pill-green { background: var(--green-50); color: var(--green-700); }
+    .pill-amber { background: var(--amber-50); color: var(--amber-700); }
+    .pill-red { background: var(--red-50); color: var(--red-700); }
+    .pill-gray { background: var(--gray-100); color: var(--gray-700); }
+    .pill-blue { background: var(--blue-50); color: var(--blue-700); }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* ───── Tabs ───── */
+    .tabs {
+      display: flex; gap: 0; border-bottom: 1px solid var(--gray-200); margin-bottom: 20px;
+    }
+    .tab {
+      padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+      color: var(--gray-500); border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--gray-700); }
+    .tab.active { color: var(--blue-700); border-bottom-color: var(--blue-700); font-weight: 600; }
+
+    /* ───── Verify Wizard ───── */
+    .verify-layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; }
+    .step-list {
+      background: white; border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md); padding: 8px;
+    }
+    .step-item {
+      display: flex; gap: 12px; padding: 12px; border-radius: 8px;
+      cursor: pointer; transition: background 0.12s; align-items: flex-start;
+    }
+    .step-item:hover { background: var(--gray-50); }
+    .step-item.active { background: var(--blue-50); }
+    .step-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; flex: 0 0 28px;
+      font-size: 12px; font-weight: 700; border: 2px solid var(--gray-300);
+      background: white; color: var(--gray-500);
+    }
+    .step-item.completed .step-circle { background: var(--green-500); border-color: var(--green-500); color: white; }
+    .step-item.active .step-circle { background: var(--blue-700); border-color: var(--blue-700); color: white; }
+    .step-item.pending .step-circle { background: white; border-color: var(--gray-300); color: var(--gray-500); }
+    .step-text { flex: 1; min-width: 0; }
+    .step-title { font-size: 13px; font-weight: 600; color: var(--gray-900); }
+    .step-desc { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+    .step-status { font-size: 10px; font-weight: 600; margin-top: 4px; }
+    .step-item.completed .step-status { color: var(--green-700); }
+    .step-item.pending .step-status { color: var(--amber-700); }
+
+    .step-content {
+      background: white; border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md); padding: 24px; min-height: 600px;
+    }
+    .step-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 1px solid var(--gray-200); margin-bottom: 20px;
+    }
+    .step-header h3 { margin: 0 0 4px; font-size: 18px; }
+    .step-header p { margin: 0; color: var(--gray-500); font-size: 13px; }
+
+    /* ───── Form fields ───── */
+    .form-grid { display: grid; gap: 16px; }
+    .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .field-group { margin-bottom: 24px; }
+    .field-group-title {
+      font-size: 13px; font-weight: 600; color: var(--gray-900);
+      padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px dashed var(--gray-200);
+    }
+    .field label {
+      display: block; font-size: 12px; font-weight: 500; color: var(--gray-700); margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--gray-300);
+      border-radius: 6px; font-size: 13px; font-family: inherit;
+      background: white; color: var(--gray-900);
+    }
+    .field input[readonly], .field select[disabled] {
+      background: var(--gray-50); color: var(--gray-700); cursor: default;
+    }
+    .field-static {
+      padding: 8px 12px; background: var(--gray-50); border-radius: 6px;
+      border: 1px solid var(--gray-200); font-size: 13px; color: var(--gray-900);
+    }
+
+    /* ───── Mock map ───── */
+    .map-mock {
+      height: 200px; border-radius: 8px; border: 1px solid var(--gray-300);
+      background:
+        repeating-linear-gradient(45deg, transparent 0 12px, rgba(15, 49, 122, 0.04) 12px 24px),
+        linear-gradient(135deg, #e7edf6, #d4dfee);
+      position: relative; display: grid; place-items: center;
+    }
+    .map-pin {
+      width: 30px; height: 30px; background: var(--red-500);
+      border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .map-label {
+      position: absolute; top: 8px; left: 8px;
+      background: white; padding: 4px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 600; box-shadow: var(--shadow-sm);
+    }
+
+    /* ───── File upload box ───── */
+    .upload-box {
+      border: 1.5px dashed var(--gray-300); border-radius: 8px;
+      padding: 24px; text-align: center; background: var(--gray-50);
+      color: var(--gray-500); font-size: 12px;
+    }
+    .upload-box .icon { font-size: 24px; margin-bottom: 6px; }
+
+    /* ───── Action footer ───── */
+    .step-footer {
+      display: flex; gap: 12px; justify-content: space-between; align-items: center;
+      padding-top: 20px; border-top: 1px solid var(--gray-200); margin-top: 20px;
+    }
+
+    /* ───── Screen switcher ───── */
+    .screen-switcher {
+      position: fixed; bottom: 16px; right: 16px;
+      background: white; border: 1px solid var(--gray-300); border-radius: 8px;
+      padding: 8px; box-shadow: var(--shadow-md); display: flex; gap: 4px; z-index: 200;
+    }
+    .screen-switcher button {
+      padding: 6px 12px; border: 0; background: transparent;
+      cursor: pointer; border-radius: 4px; font-size: 12px; font-family: inherit;
+    }
+    .screen-switcher button.active { background: var(--blue-700); color: white; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ───── Annotation callouts ───── */
+    .callout {
+      background: #fff8e1; border-left: 3px solid var(--amber-500);
+      padding: 10px 14px; border-radius: 4px; font-size: 12px; color: var(--amber-700);
+      margin-bottom: 16px;
+    }
+    .callout b { color: var(--amber-700); }
+
+    /* ───── Verify CTA Banner ───── */
+    .verify-banner {
+      background: #fff8ea;
+      border: 1px solid #f5d491;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .verify-banner.compact { padding: 14px 18px; }
+    .verify-banner-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: #fdecc8; display: grid; place-items: center;
+      flex: 0 0 44px;
+    }
+    .verify-banner-icon svg { width: 24px; height: 24px; color: #b54708; }
+    .verify-banner-text { flex: 1; min-width: 0; }
+    .verify-banner-title {
+      font-size: 14px; font-weight: 700; color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+    .verify-banner-sub {
+      font-size: 12px; color: var(--gray-500); line-height: 1.45;
+    }
+    .verify-banner .btn-primary { padding: 10px 18px; }
+
+    /* ───── Wizard step indicator ───── */
+    .wizard-shell { max-width: 1080px; margin: 0 auto; }
+    .wizard-header {
+      background: white; border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      padding: 18px 24px; display: flex; align-items: center; gap: 16px;
+    }
+    .wizard-header h2 { margin: 0; font-size: 18px; }
+    .wizard-header .sub { color: var(--gray-500); font-size: 12px; margin-top: 2px; }
+
+    .stepper {
+      background: white; border-left: 1px solid var(--gray-200);
+      border-right: 1px solid var(--gray-200); padding: 18px 24px 4px;
+      display: flex; gap: 0; align-items: flex-start; overflow-x: auto;
+    }
+    .stepper-item {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; flex: 1; min-width: 90px; position: relative; cursor: pointer;
+    }
+    .stepper-item:not(:last-child)::after {
+      content: ""; position: absolute; top: 14px; left: calc(50% + 18px);
+      right: calc(-50% + 18px); height: 2px; background: var(--gray-200); z-index: 0;
+    }
+    .stepper-item.completed:not(:last-child)::after { background: var(--green-500); }
+    .stepper-circle {
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 12px; font-weight: 700; background: white;
+      border: 2px solid var(--gray-300); color: var(--gray-500); position: relative; z-index: 1;
+    }
+    .stepper-item.completed .stepper-circle { background: var(--green-500); border-color: var(--green-500); color: white; }
+    .stepper-item.active .stepper-circle { background: var(--blue-700); border-color: var(--blue-700); color: white; box-shadow: 0 0 0 4px var(--blue-50); }
+    .stepper-label { font-size: 11px; text-align: center; color: var(--gray-500); line-height: 1.3; }
+    .stepper-item.active .stepper-label { color: var(--blue-700); font-weight: 600; }
+    .stepper-item.completed .stepper-label { color: var(--gray-900); }
+
+    .wizard-body {
+      background: white; border: 1px solid var(--gray-200);
+      padding: 24px; min-height: 460px;
+    }
+    .wizard-footer {
+      background: white; border: 1px solid var(--gray-200); border-top: 0;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Dynamic array row */
+    .array-row {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 12px; align-items: end;
+      padding: 12px; background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 8px; margin-bottom: 10px;
+    }
+    .array-row .remove {
+      width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--gray-300);
+      background: white; cursor: pointer; color: var(--red-500);
+    }
+    .array-add {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border: 1.5px dashed var(--blue-700);
+      border-radius: 6px; color: var(--blue-700); font-size: 12px;
+      font-weight: 600; cursor: pointer; background: transparent;
+      font-family: inherit;
+    }
+
+    /* Required asterisk */
+    .req::after { content: " *"; color: var(--red-500); }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────── BROWSER CHROME ─────────────────────────────────────────────── -->
+<div class="browser-chrome">
+  <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+  <div class="url-bar" id="urlBar">localhost:3001/admin/company-management</div>
+  <div class="frame-tag">DESIGN MOCKUP — admin-app · shadcn/ui</div>
+</div>
+
+<div class="shell">
+
+  <!-- ─────────────────────────────────────────────── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">
+        <div class="t1">MTS Admin</div>
+        <div class="t2">Mineral Tracking System</div>
+      </div>
+    </div>
+
+    <div class="menu-group-label">ພາບລວມ / Overview</div>
+    <div class="menu-item"><span class="icon">⊞</span><span>ພາບລວມທັງໝົດ</span></div>
+    <div class="menu-item broken" title="Broken: /government-revenue ไม่มี route"><span class="icon">◉</span><span>ລາຍຮັບລັດຖະບານ</span></div>
+
+    <div class="menu-group-label">ບໍລິສັດ ແລະ ສຳປະທານ</div>
+    <div class="menu-item active" onclick="showScreen('list')"><span class="icon">🏢</span><span>ຂໍ້ມູນບໍລິສັດ</span></div>
+    <div class="menu-item"><span class="icon">📋</span><span>ຈັດການໂຄງການສຳປະທານ</span></div>
+    <div class="menu-item"><span class="icon">🪪</span><span>ໃບອະນຸຍາດ</span></div>
+    <div class="menu-item"><span class="icon">👥</span><span>ຈັດການແຮງງານ</span></div>
+    <div class="menu-item"><span class="icon">💰</span><span>ຈັດການກະເປົາເງິນ</span></div>
+
+    <div class="menu-group-label">ໂຄຕ້າ ແລະ ການຄຸ້ມຄອງແຮ່</div>
+    <div class="menu-item"><span class="icon">📊</span><span>ຄຸ້ມຄອງໂຄຕ້າ</span></div>
+    <div class="menu-item"><span class="icon">🧮</span><span>ການຄິດໄລ່ຄ່າຊັບພະຍາກອນ</span></div>
+    <div class="menu-item"><span class="icon">⚖️</span><span>ຕິດຕາມຄຸນນະພາບແຮ່</span></div>
+
+    <div class="menu-group-label">ການແຈ້ງເຕືອນ</div>
+    <div class="menu-item broken" title="Broken: /alarm ไม่มี route (ที่จริงคือ /alert-system)"><span class="icon">🔔</span><span>ລະບົບແຈ້ງເຕືອນ</span></div>
+
+    <div class="menu-group-label">ລາຍງານ &amp; AI</div>
+    <div class="menu-item"><span class="icon">📈</span><span>ລາຍງານ</span></div>
+    <div class="menu-item"><span class="icon">🤖</span><span>Analytics &amp; AI</span></div>
+  </aside>
+
+  <!-- ─────────────────────────────────────────────── CONTENT ─────────────────────────────────────────────── -->
+  <div>
+    <div class="topbar">
+      <div class="breadcrumb">Admin / <b>ຂໍ້ມູນບໍລິສັດ / Company Data</b><span id="crumb"></span></div>
+      <div class="topbar-spacer"></div>
+      <div class="search-box">
+        <span>🔍</span><span>ຄົ້ນຫາ...</span><span class="kbd">⌘K</span>
+      </div>
+      <button class="btn btn-secondary">🌐 ລາວ</button>
+    </div>
+
+    <div class="main">
+
+      <!-- ───── SCREEN 1: COMPANY LIST ───── -->
+      <div class="screen active" id="screen-list">
+        <h1 class="page-title">ຂໍ້ມູນບໍລິສັດ</h1>
+        <p class="page-sub">Company Data — ຈັດການຂໍ້ມູນບໍລິສັດ ແລະ ການຢັ້ງຢືນຕົວຕົນ</p>
+
+        <!-- ══ VERIFY CTA BANNER ══ -->
+        <div class="verify-banner" id="verifyBanner">
+          <div class="verify-banner-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="verify-banner-text">
+            <div class="verify-banner-title">ຢືນຢັນຂໍ້ມູນບໍລິສັດ</div>
+            <div class="verify-banner-sub">ກະລຸນາຢືນຢັນຂໍ້ມູນບໍລິສັດຂອງທ່ານ ເພື່ອອະນຸຍາດໃຫ້ໃຊ້ບໍລິການຕ່າງໆຂອງພວກເຮົາຜ່ານລະບົບອອນລາຍ</div>
+          </div>
+          <button class="btn btn-primary" onclick="showScreen('wizard')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            ຢືນຢັນຂໍ້ມູນ
+          </button>
+        </div>
+
+        <div class="callout">
+          <b>Behavior:</b> Banner ນີ້ສະແດງເມື່ອ <code>verifyStatus !== "verified"</code> ເທົ່ານັ້ນ.
+          ກົດປຸ່ມ <b>ຢືນຢັນຂໍ້ມູນ</b> → ເປີດ wizard 8 ຂັ້ນ (port ຈາກ <code>src/features/companyVerify</code>)
+          ດ້ວຍ Zod schemas ເດີມ + UI ໃໝ່ໃນ shadcn/ui. ຫລັງ submit Step 8 ສຳເລັດ banner ຫາຍໄປ
+          ແລະ company profile card ຂ້າງລຸ່ມສະແດງສະຖານະ <span class="pill pill-green">ຢັ້ງຢືນແລ້ວ</span>.
+        </div>
+
+        <!-- Company profile card — บริษัทเห็นเฉพาะข้อมูลตัวเอง (post-login) -->
+        <div class="card" style="margin-bottom: 16px">
+          <div style="padding: 24px; display: flex; gap: 20px; align-items: flex-start">
+            <div style="width: 64px; height: 64px; border-radius: 12px; background: linear-gradient(135deg, var(--blue-700), var(--blue-600)); color: white; display: grid; place-items: center; font-weight: 700; font-size: 24px; flex: 0 0 64px">L</div>
+            <div style="flex: 1">
+              <div style="display:flex; align-items:center; gap: 10px; margin-bottom: 4px">
+                <h2 style="margin: 0; font-size: 20px">Lao Mining &amp; Metals Co., Ltd.</h2>
+                <span class="pill pill-amber">ກຳລັງດຳເນີນການຢັ້ງຢືນ</span>
+              </div>
+              <div style="color: var(--gray-500); font-size: 13px; margin-bottom: 14px">ENT-2024-0042 · ກໍ່ຕັ້ງເມື່ອ 2018-03-12 · ສຳນັກງານໃຫຍ່: ນະຄອນຫຼວງວຽງຈັນ</div>
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px">
+                <div>
+                  <div style="font-size: 11px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em">ປະເພດແຮ່</div>
+                  <div style="font-weight: 600; margin-top: 2px">ຄຳ (Gold)</div>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em">ແຂວງ</div>
+                  <div style="font-weight: 600; margin-top: 2px">ສະຫວັນນະເຂດ</div>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em">ໂຄງການ</div>
+                  <div style="font-weight: 600; margin-top: 2px">3 ໂຄງການ</div>
+                </div>
+                <div>
+                  <div style="font-size: 11px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em">ໃບອະນຸຍາດ</div>
+                  <div style="font-weight: 600; margin-top: 2px">5 ໃບ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8-step verify checklist — แสดง progress -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">ສະຖານະການຢັ້ງຢືນຂໍ້ມູນ <span class="pill pill-amber" style="margin-left: 6px">2 / 8 ຂັ້ນ</span></div>
+            <div style="flex:1"></div>
+            <button class="btn btn-secondary" onclick="showScreen('wizard')">ດຳເນີນການຢັ້ງຢືນຕໍ່ →</button>
+          </div>
+          <div style="padding: 8px 0">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0">
+              <div style="display:flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-100); align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px; background: var(--green-500); border-color: var(--green-500); color: white">✓</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600">1. ປະເພດຜູ້ໃຊ້</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ສຳເລັດ · 2026-04-15</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-100); align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px; background: var(--green-500); border-color: var(--green-500); color: white">✓</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600">2. ທີ່ຢູ່ &amp; ບັນຊີທະນາຄານ</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ສຳເລັດ · 2026-04-22</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-100); align-items: center; background: var(--blue-50)">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px; background: var(--blue-700); border-color: var(--blue-700); color: white">3</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--blue-700)">3. ການລົງທຶນ &amp; ໂຄງການ</div>
+                  <div style="font-size: 11px; color: var(--blue-700)">ກຳລັງເຮັດ — ຍັງບໍ່ສຳເລັດ</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-100); align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px">4</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--gray-500)">4. ເອກະສານ &amp; ພັນທະ</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ຍັງບໍ່ໄດ້ເລີ່ມ</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-100); align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px">5</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--gray-500)">5. ເຄື່ອງຈັກຂຸດຄົ້ນ</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ຍັງບໍ່ໄດ້ເລີ່ມ</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-100); align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px">6</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--gray-500)">6. ໂຄງລ່າງ IT</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ຍັງບໍ່ໄດ້ເລີ່ມ</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px">7</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--gray-500)">7. ບຸກຄະລາກອນ &amp; ເງິນເດືອນ</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ຍັງບໍ່ໄດ້ເລີ່ມ</div>
+                </div>
+              </div>
+              <div style="display:flex; gap: 12px; padding: 14px 20px; align-items: center">
+                <div class="step-circle" style="width: 28px; height: 28px; flex: 0 0 28px">8</div>
+                <div style="flex: 1">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--gray-500)">8. ສຳເລັດ</div>
+                  <div style="font-size: 11px; color: var(--gray-500)">ຍັງບໍ່ໄດ້ເລີ່ມ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── SCREEN 2: VERIFY WIZARD (8-STEP INPUT) ───── -->
+      <div class="screen" id="screen-wizard">
+        <div style="display:flex; align-items: center; gap: 12px; margin-bottom: 16px">
+          <button class="btn btn-ghost" onclick="showScreen('list')">← ຍົກເລີກ</button>
+          <h1 class="page-title" style="margin:0">ຢືນຢັນຂໍ້ມູນບໍລິສັດ</h1>
+          <span class="pill pill-amber">ຮ່າງ · ບັນທຶກອັດຕະໂນມັດ</span>
+          <div style="flex:1"></div>
+          <span style="font-size:12px; color: var(--gray-500)">ບັນທຶກລ່າສຸດ: 2 ນາທີ ກ່ອນ</span>
+        </div>
+
+        <div class="callout">
+          <b>UX pattern:</b> Wizard ນີ້ port ຈາກ <code>src/features/companyVerify</code> (Next.js + MUI)
+          ມາ admin-app stack (shadcn/ui). Form logic + Zod schemas (<code>step2Schema</code>–<code>step7Schema</code>)
+          + React Hook Form + <code>companyVerifyService</code> ນຳກັບໃຊ້ໄດ້ໂດຍກົງ. UI components
+          (TextField, Select, MapPicker, FileUpload) ປ່ຽນເປັນ shadcn/ui equivalents.
+        </div>
+
+        <div class="wizard-shell">
+          <div class="wizard-header">
+            <div>
+              <h2>ຂັ້ນທີ 2 ຈາກ 8 — ທີ່ຢູ່ ແລະ ບັນຊີທະນາຄານ</h2>
+              <div class="sub">HQ address, local offices, banking details</div>
+            </div>
+            <div style="flex:1"></div>
+            <div style="text-align:right">
+              <div style="font-size:11px; color: var(--gray-500)">ຄວາມຄືບໜ້າ</div>
+              <div style="font-weight:700; font-size: 18px; color: var(--blue-700)">25%</div>
+            </div>
+          </div>
+
+          <!-- Stepper -->
+          <div class="stepper">
+            <div class="stepper-item completed"><div class="stepper-circle">✓</div><div class="stepper-label">ປະເພດຜູ້ໃຊ້</div></div>
+            <div class="stepper-item active"><div class="stepper-circle">2</div><div class="stepper-label">ທີ່ຢູ່ &amp; ບັນຊີ</div></div>
+            <div class="stepper-item"><div class="stepper-circle">3</div><div class="stepper-label">ການລົງທຶນ</div></div>
+            <div class="stepper-item"><div class="stepper-circle">4</div><div class="stepper-label">ເອກະສານ &amp; ພັນທະ</div></div>
+            <div class="stepper-item"><div class="stepper-circle">5</div><div class="stepper-label">ເຄື່ອງຈັກ</div></div>
+            <div class="stepper-item"><div class="stepper-circle">6</div><div class="stepper-label">ໂຄງລ່າງ IT</div></div>
+            <div class="stepper-item"><div class="stepper-circle">7</div><div class="stepper-label">ບຸກຄະລາກອນ</div></div>
+            <div class="stepper-item"><div class="stepper-circle">8</div><div class="stepper-label">ສຳເລັດ</div></div>
+          </div>
+
+          <!-- Body — Step 2 form -->
+          <div class="wizard-body">
+
+            <div class="field-group">
+              <div class="field-group-title">ສຳນັກງານໃຫຍ່ (Headquarters)</div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label class="req">ທີ່ຢູ່ສຳນັກງານໃຫຍ່</label>
+                  <input type="text" placeholder="ບ້ານ, ເມືອງ, ແຂວງ" />
+                </div>
+                <div class="field">
+                  <label>ເວັບໄຊທ໌</label>
+                  <input type="text" placeholder="https://..." />
+                </div>
+                <div class="field">
+                  <label class="req">ເບີໂທລະສັບ</label>
+                  <input type="text" placeholder="+856 ..." />
+                </div>
+                <div class="field">
+                  <label class="req">ອີເມວ</label>
+                  <input type="email" placeholder="contact@company.com" />
+                </div>
+              </div>
+              <div style="margin-top: 12px">
+                <label style="font-size:12px; font-weight:500; color:var(--gray-700); display:block; margin-bottom:4px">ປັກໝຸດສະຖານທີ່ໃນແຜນທີ່</label>
+                <div class="map-mock" style="height: 180px">
+                  <div class="map-label">📍 ປັກໝຸດ ຫຼື ຄົ້ນຫາທີ່ຢູ່</div>
+                  <div class="map-pin"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-group-title">ສຳນັກງານສາຂາ (Local Offices) — Dynamic Array</div>
+              <div class="array-row">
+                <div class="form-grid cols-2">
+                  <div class="field">
+                    <label>ຊື່ສາຂາ</label>
+                    <input type="text" value="ສາຂາສະຫວັນນະເຂດ" />
+                  </div>
+                  <div class="field">
+                    <label>ທີ່ຢູ່ສາຂາ</label>
+                    <input type="text" value="ບ້ານໂພນທອງ, ເມືອງໄກສອນພົມວິຫານ" />
+                  </div>
+                </div>
+                <button class="remove" title="ລົບສາຂາ">🗑</button>
+              </div>
+              <button class="array-add">＋ ເພີ່ມສາຂາ</button>
+            </div>
+
+            <div class="field-group">
+              <div class="field-group-title">ບັນຊີທະນາຄານ — ນຳເຂົ້າ / ສົ່ງອອກ</div>
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label class="req">ທະນາຄານ</label>
+                  <select><option>BCEL</option><option>LDB</option><option>JDB</option></select>
+                </div>
+                <div class="field">
+                  <label class="req">ເລກບັນຊີ</label>
+                  <input type="text" placeholder="010-12-..." />
+                </div>
+                <div class="field">
+                  <label class="req">ສະກຸນເງິນ</label>
+                  <select><option>USD</option><option>LAK</option><option>THB</option></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-group-title">ບັນຊີທະນາຄານ — ຄ້ຳປະກັນ (Guarantee)</div>
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label class="req">ທະນາຄານ</label>
+                  <select><option>— ເລືອກ —</option><option>BCEL</option></select>
+                </div>
+                <div class="field">
+                  <label class="req">ເລກບັນຊີ</label>
+                  <input type="text" />
+                </div>
+                <div class="field">
+                  <label>ຍອດເງິນຄ້ຳ (USD)</label>
+                  <input type="number" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer -->
+          <div class="wizard-footer">
+            <button class="btn btn-secondary">← ກັບຂັ້ນທີ 1</button>
+            <div style="font-size:12px; color: var(--gray-500)">
+              ຂໍ້ມູນທີ່ໝາຍ <span style="color:var(--red-500)">*</span> ແມ່ນບັງຄັບ
+            </div>
+            <div style="display:flex; gap: 8px">
+              <button class="btn btn-ghost">ບັນທຶກຮ່າງ</button>
+              <button class="btn btn-primary">ບັນທຶກ &amp; ໄປຂັ້ນທີ 3 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Screen switcher -->
+<div class="screen-switcher">
+  <button class="active" onclick="showScreen('list', this)">1. ຂໍ້ມູນບໍລິສັດ + CTA</button>
+  <button onclick="showScreen('wizard', this)">2. Verify Wizard (Step 2/8)</button>
+</div>
+
+<script>
+  const SCREEN_INDEX = { list: 0, wizard: 1 };
+  const URL_MAP = {
+    list: 'localhost:3001/admin/company-management',
+    wizard: 'localhost:3001/admin/company-management/verify?step=2'
+  };
+  const CRUMB_MAP = {
+    list: '',
+    wizard: ' / ຢືນຢັນຂໍ້ມູນ'
+  };
+
+  function showScreen(id, btn) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+    const buttons = document.querySelectorAll('.screen-switcher button');
+    buttons.forEach(b => b.classList.remove('active'));
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      buttons[SCREEN_INDEX[id]].classList.add('active');
+    }
+    document.getElementById('urlBar').textContent = URL_MAP[id];
+    document.getElementById('crumb').textContent = CRUMB_MAP[id];
+    window.scrollTo(0, 0);
+  }
+  function setTab(el) {
+    el.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function setStep(el, n) {
+    el.parentElement.querySelectorAll('.step-item').forEach(s => {
+      if (s.classList.contains('active')) {
+        s.classList.remove('active');
+        s.classList.add('completed');
+      }
+    });
+    el.classList.remove('completed','pending');
+    el.classList.add('active');
+    el.querySelector('.step-circle').textContent = n;
+    el.querySelector('.step-status').textContent = 'ກຳລັງເບິ່ງ';
+  }
+</script>
+
+</body>
+</html>

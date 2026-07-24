@@ -1,0 +1,1458 @@
+paths:
+  /calculations:
+    get:
+      operationId: listCalculations
+      tags: [financial]
+      summary: List all royalty calculations
+      description: |
+        Returns every row in the `calculations` table ordered by `created_at`
+        descending (NULLs last), then `id` descending. Each row is mapped
+        through `mapRow` which JSON-parses items / workflow_steps /
+        uploaded_files / transport_prefill and normalizes workflow steps for
+        the row's current `status`.
+      responses:
+        "200":
+          description: Array of calculations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Calculation"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      operationId: upsertCalculation
+      tags: [financial]
+      summary: Create or update a calculation (upsert by id)
+      description: |
+        Idempotent upsert keyed on `id` (UI-supplied). On insert a new
+        official document number is generated; on update the existing one is
+        preserved unless explicitly overridden. Writes an audit log entry
+        (CREATE / UPDATE) with the requester IP from `X-Forwarded-For`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CalculationUpsertRequest"
+      responses:
+        "201":
+          description: Calculation after upsert
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /calculations/{id}:
+    get:
+      operationId: getCalculationById
+      tags: [financial]
+      summary: Get a single calculation by id
+      description: |
+        Matches either `id` or `#id` (calc ids are historically stored both
+        with and without a leading `#`). 404 if neither variant exists.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Calculation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    patch:
+      operationId: patchCalculation
+      tags: [financial]
+      summary: Partially update a calculation
+      description: |
+        Updates only the fields present in the body. Enforces two
+        business-rule gates on workflow step transitions:
+          * `missing_signed_document` — a step that requires a signed
+            document cannot transition to `completed` without one.
+          * `missing_commitment_notice` — OBL / TaxRIS commitment steps
+            require an uploaded ໃບແຈ້ງມອບ before completion.
+        If `status` flips into `approved`, a sales declaration is
+        auto-recorded (CALC-<id> shipment id). If `approved` is reversed,
+        any matching declaration is deleted.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CalculationPatchRequest"
+      responses:
+        "200":
+          description: Updated calculation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "400":
+          description: |
+            Bad request. Special-case error codes:
+              * `missing_signed_document` — includes `stepIndex` of the
+                offending step.
+              * `missing_commitment_notice` — includes `stepIndex` of the
+                offending step.
+              * No fields to update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkflowStepBlockedError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: deleteCalculation
+      tags: [financial]
+      summary: Delete a calculation
+      description: |
+        Deletes the calculation and its auto-recorded sales declaration
+        (shipment_id = CALC-<id>). Always returns `{ success: true }` even
+        when nothing matched.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deletion acknowledged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessAck"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /calculations/{id}/complete:
+    post:
+      operationId: completeCalculation
+      tags: [financial]
+      summary: Mark final workflow step complete and approve
+      description: |
+        Closes the calculation by completing the final workflow step and
+        flipping status to `approved`. Only valid when status is
+        `pending_permit` (already-`approved` rows return success
+        idempotently; any other status returns 409). Enforces the same
+        signed-document / commitment-notice gates as PATCH on the final
+        step. Auto-records a sales declaration on success.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CalculationCompleteRequest"
+      responses:
+        "200":
+          description: Completion acknowledged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessAck"
+        "400":
+          description: Workflow step blocked by signed-document or commitment-notice rule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkflowStepBlockedError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Calculation is not awaiting permit issuance
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /calculations/{id}/steps/{stepIndex}/signed-document:
+    post:
+      operationId: uploadCalculationStepSignedDocument
+      tags: [financial]
+      summary: Upload a signed document to a workflow step
+      description: |
+        Attaches a signed/stamped document (PDF, PNG, JPG, WebP) to the
+        workflow step at `stepIndex`. The step must be the active step
+        (matches `current_step_index`), must be in `pending` state, and
+        must require a signed document. Returns the full updated
+        Calculation.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+        - in: path
+          name: stepIndex
+          required: true
+          description: 0-based index into the calculation's `workflowSteps` array
+          schema:
+            type: integer
+            minimum: 0
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/StepDocumentUploadForm"
+      responses:
+        "200":
+          description: Updated calculation with the signed document attached to the step
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "400":
+          description: Invalid step index, missing file, or unsupported MIME
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Step does not require a signed document, or is not the active pending step
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: deleteCalculationStepSignedDocument
+      tags: [financial]
+      summary: Remove the signed document from a workflow step
+      description: |
+        Strips the `signedDocument` field from the targeted step.
+        Returns the calculation unchanged when no signed document exists.
+        Rejected with 409 if the step is already `completed`.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+        - in: path
+          name: stepIndex
+          required: true
+          description: 0-based index into the calculation's `workflowSteps` array
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        "200":
+          description: Updated calculation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Step is already completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /calculations/{id}/steps/{stepIndex}/commitment-notice:
+    post:
+      operationId: uploadCalculationStepCommitmentNotice
+      tags: [financial]
+      summary: Upload the TaxRIS commitment notice (ໃບແຈ້ງມອບ) to a workflow step
+      description: |
+        Attaches the externally-issued TaxRIS commitment notice to the
+        workflow step at `stepIndex`. The step must be the active step
+        (matches `current_step_index`), must be `pending`, and must
+        require a commitment notice (OBL / TaxRIS steps).
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+        - in: path
+          name: stepIndex
+          required: true
+          description: 0-based index into the calculation's `workflowSteps` array
+          schema:
+            type: integer
+            minimum: 0
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/StepDocumentUploadForm"
+      responses:
+        "200":
+          description: Updated calculation with commitment notice attached
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "400":
+          description: Invalid step index, missing file, or unsupported MIME
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Step does not require a commitment notice or is not the active pending step
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: deleteCalculationStepCommitmentNotice
+      tags: [financial]
+      summary: Remove the commitment notice from a workflow step
+      description: |
+        Strips the `commitmentNotice` field from the targeted step.
+        Returns the calculation unchanged when no commitment notice
+        exists. Rejected with 409 if the step is already `completed`.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Calculation id (with or without a leading `#`)
+          schema:
+            type: string
+        - in: path
+          name: stepIndex
+          required: true
+          description: 0-based index into the calculation's `workflowSteps` array
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        "200":
+          description: Updated calculation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Calculation"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Step is already completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /financial-dashboard/summary:
+    get:
+      operationId: getFinancialDashboardSummary
+      tags: [financial]
+      summary: Top-line royalty + concession revenue summary
+      description: |
+        Aggregates from `mineral_resource_summary` (total royalty fees) and
+        `concession_fees` (total contract USD), plus distinct company
+        counts from `mineral_resource_fees` and `concession_fees`. Returns
+        grand totals in USD.
+      responses:
+        "200":
+          description: Summary totals
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FinancialDashboardSummary"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /financial-dashboard/monthly:
+    get:
+      operationId: getFinancialDashboardMonthly
+      tags: [financial]
+      summary: Monthly concession-fee breakdown
+      description: |
+        Returns a row per `month_group` from `concession_fees` with USD
+        contract / central totals and row counts. Month labels are
+        rendered as Lao abbreviations (ມ.ກ., ກ.ພ., …).
+      responses:
+        "200":
+          description: Array of monthly aggregates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FinancialDashboardMonthly"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /financial-dashboard/top-payers:
+    get:
+      operationId: getFinancialDashboardTopPayers
+      tags: [financial]
+      summary: Top 10 combined royalty + concession payers
+      description: |
+        Pulls top 30 royalty payers (from `mineral_resource_fees`) and
+        top 30 concession payers (from `concession_fees`), merges by
+        company name, sums totals, and returns the top 10 by combined
+        total.
+      responses:
+        "200":
+          description: Top 10 combined payers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FinancialDashboardTopPayer"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /financial-dashboard/mineral-distribution:
+    get:
+      operationId: getFinancialDashboardMineralDistribution
+      tags: [financial]
+      summary: Royalty distribution by mineral type
+      description: |
+        Rows from `mineral_resource_summary` ordered by `total_fee`
+        descending, used to render a donut/pie chart of revenue share
+        per mineral.
+      responses:
+        "200":
+          description: Per-mineral distribution
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FinancialDashboardMineralDistribution"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /financial-dashboard/province-breakdown:
+    get:
+      operationId: getFinancialDashboardProvinceBreakdown
+      tags: [financial]
+      summary: Concession-fee breakdown by province
+      description: |
+        Per-province totals from `concession_fees` (central, provincial,
+        total USD plus row count), filtered to non-null province values
+        and ordered by total descending.
+      responses:
+        "200":
+          description: Per-province breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FinancialDashboardProvinceBreakdown"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /executive-dashboard:
+    get:
+      operationId: getExecutiveDashboard
+      tags: [financial]
+      summary: Executive dashboard KPIs, trends, leaderboards, and expiry watchlists
+      description: |
+        One-shot aggregate fetch (9 parallel queries) used by the
+        executive-level overview. Combines revenue KPIs in LAK and USD
+        (using a fixed `usdRate` of 20900), per-mineral revenue, a 12-month
+        export + tax trend, customs-station export totals, top-10
+        exporters and tax payers, project status counts, and watchlists
+        for permits and land leases expiring within the next 90 days.
+      responses:
+        "200":
+          description: Executive dashboard payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecutiveDashboardPayload"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /executive-dashboard/sync:
+    post:
+      operationId: triggerExecutiveDashboardSync
+      tags: [financial]
+      summary: Stub redirect to the real Laofida sync endpoint
+      description: |
+        Placeholder endpoint that returns a message instructing the
+        caller to use `/api/laofida/sync` instead. Does not perform any
+        sync work itself.
+      responses:
+        "200":
+          description: Redirect message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecutiveDashboardSyncStub"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /dashboard-v2/summary:
+    get:
+      operationId: getDashboardV2Summary
+      tags: [dashboard]
+      summary: Government-revenue + customs + quota dashboard summary
+      description: |
+        Combines three service calls in parallel:
+          * `GovRevenueService.getSummaryStats(year)` — taxes, concessions,
+            resources, fees, fines.
+          * `CustomsService.getSummaryStats(year)` — total customs tax.
+          * `QuotasDbService.getSales({ year })` — sums domestic and export
+            quota sales volumes.
+        Defaults `year` to the current calendar year when not supplied.
+        Errors are swallowed and a zero-filled response is returned.
+      parameters:
+        - in: query
+          name: year
+          required: false
+          schema:
+            type: integer
+          description: Filter year; defaults to current calendar year
+      responses:
+        "200":
+          description: 'Always returns `status: "ok"` with the aggregated payload (zeros on error)'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardV2SummaryResponse"
+schemas:
+  CalcItem:
+    type: object
+    description: A single line-item inside a calculation (per-mineral / per-shipment)
+    properties:
+      mineralType:
+        type: string
+      mineralLabel:
+        type: string
+      quantity:
+        type: string
+      quantityUnit:
+        type: string
+      moisture:
+        type: string
+      quality:
+        type: string
+      marketPrice:
+        type: string
+      contractNumber:
+        type: string
+      date:
+        type: string
+      totalValue:
+        type: number
+      unitPrice:
+        type: number
+      salesValue:
+        type: number
+      rate:
+        type: number
+  TransportPrefill:
+    type: object
+    description: Optional transport hints captured when the calculation was created
+    properties:
+      origin:
+        type: string
+      destination:
+        type: string
+      plate:
+        type: string
+      driver:
+        type: string
+      driverLicense:
+        type: string
+      rawText:
+        type: string
+  SignedDocument:
+    type: object
+    description: An uploaded signed/stamped document attached to a workflow step
+    properties:
+      url:
+        type: string
+      fileName:
+        type: string
+      mimeType:
+        type: string
+      sizeBytes:
+        type: integer
+      uploadedAt:
+        type: string
+      uploadedByUserId:
+        type: string
+      uploadedByName:
+        type: string
+    required:
+      - url
+      - fileName
+      - mimeType
+      - sizeBytes
+      - uploadedAt
+  ApproverUserSnapshot:
+    type: object
+    description: Snapshot of a designated approver captured on the workflow step
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      email:
+        type: string
+      positionName:
+        type: string
+      deptName:
+        type: string
+      divName:
+        type: string
+      ministryName:
+        type: string
+  WorkflowStepStatus:
+    type: string
+    enum: [completed, pending, active, waiting]
+  WorkflowStepType:
+    type: string
+    enum: [acknowledge, approve, api, submit_approve, creator]
+  WorkflowStep:
+    type: object
+    description: A single approval/action step in the calculation workflow
+    properties:
+      action:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+        description: Lao-language label for the step's current status
+      statusType:
+        $ref: "#/components/schemas/WorkflowStepStatus"
+      avatar:
+        type: string
+      comment:
+        type: string
+      completedAt:
+        type: string
+      approverEmail:
+        type: string
+      approverUserId:
+        type: string
+      approverEmails:
+        type: array
+        items:
+          type: string
+      approverUserIds:
+        type: array
+        items:
+          type: string
+      approverUsers:
+        type: array
+        items:
+          $ref: "#/components/schemas/ApproverUserSnapshot"
+      approvedByUserId:
+        type: string
+      approvedByEmail:
+        type: string
+      approvedByName:
+        type: string
+      stepType:
+        $ref: "#/components/schemas/WorkflowStepType"
+      requiresSignedDocument:
+        type: boolean
+      signedDocument:
+        $ref: "#/components/schemas/SignedDocument"
+      requiresCommitmentNotice:
+        type: boolean
+      commitmentNotice:
+        $ref: "#/components/schemas/SignedDocument"
+    required:
+      - action
+      - name
+      - role
+      - status
+      - statusType
+      - avatar
+  CalculationStatus:
+    type: string
+    description: Overall lifecycle status of the calculation
+    enum:
+      - pending
+      - pending_director
+      - pending_payment
+      - pending_commitment_approval
+      - pending_permit
+      - approved
+      - rejected
+      - draft
+      - cancelled
+  CalculationTaxrisStatus:
+    type: string
+    enum: [pending, paid]
+  Calculation:
+    type: object
+    description: Royalty calculation row as returned by `mapRow`
+    properties:
+      id:
+        type: string
+      companyId:
+        type: integer
+        nullable: true
+      company:
+        type: string
+      companyTin:
+        type: string
+      companyAddress:
+        type: string
+      companyPhone:
+        type: string
+      companyNameEn:
+        type: string
+      mineral:
+        type: string
+      quantity:
+        type: string
+      totalValue:
+        type: string
+      grandTotalNumeric:
+        type: number
+      dueDate:
+        type: string
+        description: ISO date (YYYY-MM-DD) or empty string when absent
+      status:
+        $ref: "#/components/schemas/CalculationStatus"
+      statusLabel:
+        type: string
+      risk:
+        type: string
+      riskColor:
+        type: string
+      riskBg:
+        type: string
+      riskBorder:
+        type: string
+      riskDot:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+      documentNumber:
+        type: string
+      items:
+        type: array
+        items:
+          $ref: "#/components/schemas/CalcItem"
+      workflowSteps:
+        type: array
+        items:
+          $ref: "#/components/schemas/WorkflowStep"
+      currentStepIndex:
+        type: integer
+      uploadedFiles:
+        type: array
+        items:
+          type: string
+      createdBy:
+        type: string
+      submittedByName:
+        type: string
+      taxrisTrackingNumber:
+        type: string
+      taxrisStatus:
+        $ref: "#/components/schemas/CalculationTaxrisStatus"
+      taxrisPaidAt:
+        type: string
+      taxrisPaymentRef:
+        type: string
+      transportPrefill:
+        $ref: "#/components/schemas/TransportPrefill"
+      calculationYear:
+        type: integer
+        description: Period year picked in the create form (open-ended, defaults to current year)
+      quarter:
+        type: integer
+        description: Submission round (>= 1, persisted up to smallint max 32767)
+      letterCallNumber:
+        type: integer
+      letterDocNumber:
+        type: string
+      letterDocDate:
+        type: string
+        format: date
+      originVillage:
+        type: string
+      originDistrict:
+        type: string
+      originProvince:
+        type: string
+      exportCheckpoint:
+        type: string
+      transitCountry:
+        type: string
+      destinationCountry:
+        type: string
+      taxrisTrackingDate:
+        type: string
+        format: date
+      certDocNumber:
+        type: string
+      certDocDate:
+        type: string
+        format: date
+    required:
+      - id
+      - company
+      - mineral
+      - quantity
+      - totalValue
+      - grandTotalNumeric
+      - status
+      - statusLabel
+      - risk
+      - riskColor
+      - riskBg
+      - riskBorder
+      - riskDot
+      - createdAt
+      - documentNumber
+      - items
+  CalculationUpsertRequest:
+    type: object
+    description: Full Calculation payload (POST /calculations is upsert by id)
+    properties:
+      id:
+        type: string
+      companyId:
+        type: integer
+        nullable: true
+      company:
+        type: string
+      companyTin:
+        type: string
+      companyAddress:
+        type: string
+      companyPhone:
+        type: string
+      companyNameEn:
+        type: string
+      mineral:
+        type: string
+      quantity:
+        type: string
+      totalValue:
+        type: string
+      grandTotalNumeric:
+        type: number
+      dueDate:
+        type: string
+      status:
+        $ref: "#/components/schemas/CalculationStatus"
+      statusLabel:
+        type: string
+      risk:
+        type: string
+      createdAt:
+        type: string
+      documentNumber:
+        type: string
+      items:
+        type: array
+        items:
+          $ref: "#/components/schemas/CalcItem"
+      workflowSteps:
+        type: array
+        items:
+          $ref: "#/components/schemas/WorkflowStep"
+      currentStepIndex:
+        type: integer
+      uploadedFiles:
+        type: array
+        items:
+          type: string
+      createdBy:
+        type: string
+      submittedByName:
+        type: string
+      taxrisTrackingNumber:
+        type: string
+      taxrisStatus:
+        $ref: "#/components/schemas/CalculationTaxrisStatus"
+      taxrisPaidAt:
+        type: string
+      taxrisPaymentRef:
+        type: string
+      transportPrefill:
+        $ref: "#/components/schemas/TransportPrefill"
+      calculationYear:
+        type: integer
+      quarter:
+        type: integer
+    required:
+      - id
+  CalculationPatchRequest:
+    type: object
+    description: |
+      Partial update for a calculation. Only the supplied fields are written.
+      Supplying any of `companyId`, `companyTin`, or `company` triggers a
+      re-resolve against the `companies` table.
+    properties:
+      companyId:
+        type: integer
+        nullable: true
+      company:
+        type: string
+      companyTin:
+        type: string
+      companyAddress:
+        type: string
+      companyPhone:
+        type: string
+      companyNameEn:
+        type: string
+      mineral:
+        type: string
+      status:
+        $ref: "#/components/schemas/CalculationStatus"
+      statusLabel:
+        type: string
+      risk:
+        type: string
+      quantity:
+        type: string
+      totalValue:
+        type: string
+      grandTotalNumeric:
+        type: number
+      dueDate:
+        type: string
+      documentNumber:
+        type: string
+      currentStepIndex:
+        type: integer
+      createdBy:
+        type: string
+      submittedByName:
+        type: string
+      taxrisTrackingNumber:
+        type: string
+      taxrisStatus:
+        $ref: "#/components/schemas/CalculationTaxrisStatus"
+      taxrisPaidAt:
+        type: string
+      taxrisPaymentRef:
+        type: string
+      letterCallNumber:
+        type: integer
+      letterDocNumber:
+        type: string
+      letterDocDate:
+        type: string
+      originVillage:
+        type: string
+      originDistrict:
+        type: string
+      originProvince:
+        type: string
+      exportCheckpoint:
+        type: string
+      transitCountry:
+        type: string
+      destinationCountry:
+        type: string
+      taxrisTrackingDate:
+        type: string
+      certDocNumber:
+        type: string
+      certDocDate:
+        type: string
+      calculationYear:
+        type: integer
+      quarter:
+        type: integer
+      items:
+        type: array
+        items:
+          $ref: "#/components/schemas/CalcItem"
+      workflowSteps:
+        type: array
+        items:
+          $ref: "#/components/schemas/WorkflowStep"
+      uploadedFiles:
+        type: array
+        items:
+          type: string
+      transportPrefill:
+        $ref: "#/components/schemas/TransportPrefill"
+      createdAt:
+        type: string
+  CalculationCompleteRequest:
+    type: object
+    description: Optional comment recorded against the final workflow step on completion
+    properties:
+      comment:
+        type: string
+  StepDocumentUploadForm:
+    type: object
+    description: multipart/form-data body for step document upload endpoints
+    properties:
+      file:
+        type: string
+        format: binary
+        description: PDF, PNG, JPG, or WebP file (other MIMEs are rejected)
+      uploadedByUserId:
+        type: string
+      uploadedByName:
+        type: string
+    required:
+      - file
+  WorkflowStepBlockedError:
+    type: object
+    description: |
+      Returned when a step transition is blocked by a missing required
+      document. `error` is one of `missing_signed_document` or
+      `missing_commitment_notice`; `stepIndex` is the offending step's
+      0-based index in the workflow.
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+      stepIndex:
+        type: integer
+    required:
+      - error
+  SuccessAck:
+    type: object
+    properties:
+      success:
+        type: boolean
+    required:
+      - success
+  FinancialDashboardSummary:
+    type: object
+    properties:
+      royaltyTotal:
+        type: number
+        description: Sum of `mineral_resource_summary.total_fee`
+      concessionTotal:
+        type: number
+        description: Sum of `concession_fees.contract_usd`
+      grandTotal:
+        type: number
+        description: royaltyTotal + concessionTotal
+      royaltyCompanies:
+        type: integer
+        description: Distinct `company_name` count in `mineral_resource_fees`
+      concessionCompanies:
+        type: integer
+        description: Distinct `company_name` count in `concession_fees`
+      totalCompanies:
+        type: integer
+        description: royaltyCompanies + concessionCompanies
+    required:
+      - royaltyTotal
+      - concessionTotal
+      - grandTotal
+      - royaltyCompanies
+      - concessionCompanies
+      - totalCompanies
+  FinancialDashboardMonthly:
+    type: object
+    properties:
+      month:
+        type: string
+        description: Lao month label (ມ.ກ., ກ.ພ., …) or `ເດືອນ N` fallback
+      monthNum:
+        type: integer
+        description: 1-12
+      concession:
+        type: number
+      central:
+        type: number
+      count:
+        type: integer
+    required:
+      - month
+      - monthNum
+      - concession
+      - central
+      - count
+  FinancialDashboardTopPayer:
+    type: object
+    properties:
+      company:
+        type: string
+      royalty:
+        type: number
+      concession:
+        type: number
+      province:
+        type: string
+      mineral:
+        type: string
+      total:
+        type: number
+    required:
+      - company
+      - royalty
+      - concession
+      - province
+      - mineral
+      - total
+  FinancialDashboardMineralDistribution:
+    type: object
+    properties:
+      name:
+        type: string
+        description: Mineral type label
+      value:
+        type: number
+        description: Total fee (LAK) for this mineral
+      amount:
+        type: number
+        description: Total amount (physical units)
+      rate:
+        description: Royalty rate as stored in `mineral_resource_summary` (string/numeric)
+        nullable: true
+    required:
+      - name
+      - value
+      - amount
+  FinancialDashboardProvinceBreakdown:
+    type: object
+    properties:
+      province:
+        type: string
+      total:
+        type: number
+      central:
+        type: number
+      provincial:
+        type: number
+      count:
+        type: integer
+    required:
+      - province
+      - total
+      - central
+      - provincial
+      - count
+  ExecutiveDashboardMetrics:
+    type: object
+    properties:
+      totalRevenueLak:
+        type: number
+        description: royaltyLak + concessionLak + taxLak
+      totalRevenueUsd:
+        type: integer
+        description: totalRevenueLak / usdRate (rounded)
+      royaltyLak:
+        type: number
+      concessionLak:
+        type: number
+      taxLak:
+        type: number
+      exportValueLak:
+        type: number
+      exportValueUsd:
+        type: integer
+      totalCompanies:
+        type: integer
+      activeProjects:
+        type: integer
+        description: Companies in stage ('ສຳຫຼວດ','ຂຸດຄົ້ນ','ກໍ່ສ້າງ','ຊອກຄົ້ນ','ວິພາກ')
+      usdRate:
+        type: number
+        description: Fixed LAK-per-USD rate used for USD conversion (currently 20900)
+    required:
+      - totalRevenueLak
+      - totalRevenueUsd
+      - royaltyLak
+      - concessionLak
+      - taxLak
+      - exportValueLak
+      - exportValueUsd
+      - totalCompanies
+      - activeProjects
+      - usdRate
+  ExecutiveDashboardRevenueByMineral:
+    type: object
+    properties:
+      name:
+        type: string
+      feeLak:
+        type: number
+      amount:
+        type: number
+      rate:
+        nullable: true
+        description: As stored in `mineral_resource_summary.rate`
+    required:
+      - name
+      - feeLak
+      - amount
+  ExecutiveDashboardMonthlyTrendPoint:
+    type: object
+    properties:
+      month:
+        type: string
+        description: YYYY-MM
+      exportLak:
+        type: number
+      taxLak:
+        type: number
+      declarations:
+        type: integer
+    required:
+      - month
+      - exportLak
+      - taxLak
+      - declarations
+  ExecutiveDashboardExportByBorder:
+    type: object
+    properties:
+      name:
+        type: string
+        description: Customs station name (ide_cuo_nam)
+      code:
+        type: string
+        nullable: true
+        description: Customs station code (ide_cuo_cod)
+      exportLak:
+        type: number
+      declarations:
+        type: integer
+    required:
+      - name
+      - exportLak
+      - declarations
+  ExecutiveDashboardTopExporter:
+    type: object
+    properties:
+      rank:
+        type: integer
+      tin:
+        type: string
+      nameLao:
+        type: string
+        nullable: true
+        description: From companies LEFT JOIN (falls back to TIN)
+      minerals:
+        type: string
+        nullable: true
+      exportLak:
+        type: number
+      declarations:
+        type: integer
+    required:
+      - rank
+      - tin
+      - exportLak
+      - declarations
+  ExecutiveDashboardTopTaxPayer:
+    type: object
+    properties:
+      rank:
+        type: integer
+      tin:
+        type: string
+      nameLao:
+        type: string
+        nullable: true
+      minerals:
+        type: string
+        nullable: true
+      taxLak:
+        type: number
+      filings:
+        type: integer
+    required:
+      - rank
+      - tin
+      - taxLak
+      - filings
+  ExecutiveDashboardProjectStatus:
+    type: object
+    properties:
+      stage:
+        type: string
+      count:
+        type: integer
+    required:
+      - stage
+      - count
+  ExecutiveDashboardExpiringPermit:
+    type: object
+    properties:
+      tin:
+        type: string
+      nameLao:
+        type: string
+        nullable: true
+      permitExpiry:
+        type: string
+        nullable: true
+      renewalExpiry:
+        type: string
+        nullable: true
+      stage:
+        type: string
+        nullable: true
+      province:
+        type: string
+        nullable: true
+    required:
+      - tin
+  ExecutiveDashboardLandLeaseDue:
+    type: object
+    properties:
+      tin:
+        type: string
+      nameLao:
+        type: string
+        nullable: true
+      leaseExpiry:
+        type: string
+        nullable: true
+      leaseNo:
+        type: string
+        nullable: true
+      stage:
+        type: string
+        nullable: true
+      province:
+        type: string
+        nullable: true
+    required:
+      - tin
+  ExecutiveDashboardPayload:
+    type: object
+    properties:
+      metrics:
+        $ref: "#/components/schemas/ExecutiveDashboardMetrics"
+      revenueByMineral:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardRevenueByMineral"
+      monthlyTrend:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardMonthlyTrendPoint"
+      exportByBorder:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardExportByBorder"
+      topExporters:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardTopExporter"
+      topTaxPayers:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardTopTaxPayer"
+      projectStatus:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardProjectStatus"
+      expiringPermits:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardExpiringPermit"
+      landLeaseDue:
+        type: array
+        items:
+          $ref: "#/components/schemas/ExecutiveDashboardLandLeaseDue"
+    required:
+      - metrics
+      - revenueByMineral
+      - monthlyTrend
+      - exportByBorder
+      - topExporters
+      - topTaxPayers
+      - projectStatus
+      - expiringPermits
+      - landLeaseDue
+  ExecutiveDashboardSyncStub:
+    type: object
+    properties:
+      message:
+        type: string
+    required:
+      - message
+  DashboardV2QuotaSummary:
+    type: object
+    properties:
+      domestic:
+        type: number
+      export:
+        type: number
+    required:
+      - domestic
+      - export
+  DashboardV2SummaryData:
+    type: object
+    description: |
+      Spread of `GovRevenueService.getSummaryStats` plus `customs` and
+      `quotas`. The error path returns the same shape with all zeros.
+    properties:
+      taxes:
+        type: number
+      concessions:
+        type: number
+      resources:
+        type: number
+      fees:
+        type: number
+      fines:
+        type: number
+      customs:
+        type: number
+      quotas:
+        $ref: "#/components/schemas/DashboardV2QuotaSummary"
+    required:
+      - customs
+      - quotas
+  DashboardV2SummaryResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        $ref: "#/components/schemas/DashboardV2SummaryData"
+    required:
+      - status
+      - data

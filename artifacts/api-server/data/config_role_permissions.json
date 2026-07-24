@@ -1,0 +1,4349 @@
+[
+  {
+    "roleName": "admin",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/cctv-center",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/staff-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "manager",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/cctv-center",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/staff-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "officer",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/cctv-center",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/staff-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/tax-collection",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/fees-services",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/concession-fee",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/module-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "viewer",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/cctv-center",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/staff-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "asset_director",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/stockyard",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/cctv-center",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/staff-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/incentive-system",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/reports",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/gps-integration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/customs-integration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": true,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": true,
+        "canEdit": true,
+        "canDelete": true,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/alarm",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "tax_director",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/cctv-center",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/staff-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "geology_director",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/cctv-center",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/staff-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "company_user",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/digital-map",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-market",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/stockyard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-tracking",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/cctv-center",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/staff-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/incentive-system",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/reports",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/gps-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs-integration",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/excel-import",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/iot-devices",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/import-duty",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/alarm",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/master-data",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/organization",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/module-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/formula-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/user-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/audit-log",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/system-settings",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      }
+    ]
+  },
+  {
+    "roleName": "gov",
+    "menuAccess": [
+      {
+        "route": "/",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/government-revenue",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-project",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/licenses",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/company-wallet",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/digital-map",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/quota-management",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/mineral-sales-declaration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/mineral-quality",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/mineral-market",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/drone-monitoring",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/machinery-tracking",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/heavy-machinery",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/stockyard",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/e-permit",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/checkpoint-officer",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/export-tracking",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/iot-monitoring",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/cctv-center",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/staff-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/attendance-ot",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/kpi-dashboard",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/incentive-system",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/reports",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/gps-integration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/weighbridge-integration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/customs-integration",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/excel-import",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/internet-starlink",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/iot-devices",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/customs",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/tax-collection",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/export-duty",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/import-duty",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/pre-paid-tax",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/royalty-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fees-services",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/concession-fee",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fines-penalties",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/resource-calculation",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/fleet-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/field-maps",
+        "canView": true,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": true
+      },
+      {
+        "route": "/analytics",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/alarm",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/master-data",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/organization",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/module-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/approval-workflow",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/formula-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/user-settings",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/audit-log",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/system-settings",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      },
+      {
+        "route": "/labor-management",
+        "canView": false,
+        "canCreate": false,
+        "canEdit": false,
+        "canDelete": false,
+        "canApprove": false,
+        "canExport": false
+      }
+    ]
+  }
+]

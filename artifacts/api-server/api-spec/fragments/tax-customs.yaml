@@ -1,0 +1,1596 @@
+paths:
+  /tax/overview:
+    get:
+      operationId: getTaxOverview
+      tags: [tax]
+      summary: Get tax overview dashboard
+      description: |
+        Returns aggregated tax overview data, including the most recent tax
+        assessment records (joined with company), KPI cards, breakdowns by
+        tax type, monthly collection vs target, multi-year tax trend,
+        top taxpayers, mineral-level tax distribution, and recent
+        transactions. Aggregations (KPIs, charts, top lists, recent
+        transactions) are returned as static demo data.
+      responses:
+        "200":
+          description: Tax overview payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxOverviewResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /customs:
+    get:
+      operationId: listCustomsDeclarations
+      tags: [customs]
+      summary: List customs declarations
+      description: |
+        Returns a paginated list of customs declarations, optionally filtered
+        by year, TIN, declaration type (3-letter code prefix, e.g. `EX`,
+        `IM`, `TRA`), and a free-text search across TIN, company name,
+        customs office and goods description.
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Calendar year of the declaration (e.g. `2025`).
+        - name: tin
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Exact taxpayer identification number to filter on.
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+          description: |
+            Declaration type prefix match (e.g. `EX` matches `EXP`, `IM`
+            matches `IMP`).
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Free-text search applied across TIN, company name, customs office and goods description.
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+          description: Maximum number of declarations to return.
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+          description: Number of declarations to skip for pagination.
+      responses:
+        "200":
+          description: Customs declarations list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomsDeclarationListResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /customs/dashboard:
+    get:
+      operationId: getCustomsDashboard
+      tags: [customs]
+      summary: Get customs dashboard data
+      description: |
+        Returns monthly export/import duty totals, duty-by-mineral
+        breakdowns, an export vs import trend, a sample of recent customs
+        declarations, and border post performance metrics. Currently
+        returns static demo data.
+      responses:
+        "200":
+          description: Customs dashboard payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomsDashboardResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /customs/summary:
+    get:
+      operationId: getCustomsSummary
+      tags: [customs]
+      summary: Get customs summary statistics
+      description: |
+        Returns aggregated tax totals and split of export/import declaration
+        record counts and invoice values for the given year (defaults to
+        the current year).
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Calendar year to aggregate (defaults to the current year if omitted).
+      responses:
+        "200":
+          description: Customs summary payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomsSummaryResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /customs/overview:
+    get:
+      operationId: getCustomsOverview
+      tags: [customs]
+      summary: Get customs overview (export/import sample records)
+      description: |
+        Returns sample lists of export and import declarations used by the
+        customs overview UI. Currently returns static demo data.
+      responses:
+        "200":
+          description: Customs overview payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomsOverviewResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /customs/{id}:
+    get:
+      operationId: getCustomsDeclarationById
+      tags: [customs]
+      summary: Get a single customs declaration by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Numeric customs declaration identifier.
+      responses:
+        "200":
+          description: Customs declaration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomsDeclarationResponse"
+        "400":
+          description: Invalid ID supplied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Customs declaration not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /taxris/submit-invoice:
+    post:
+      operationId: submitTaxrisDemoInvoice
+      tags: [tax]
+      summary: Submit a TaxRIS demo invoice
+      description: |
+        Records a TaxRIS demo invoice for a given calculation. If an
+        invoice for the same `calculationId` already exists, the existing
+        invoice is returned with a 200 status; otherwise a new invoice
+        is created and returned with a 201 status.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaxrisDemoSubmitInvoiceRequest"
+      responses:
+        "200":
+          description: Invoice already existed and was returned as-is
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisDemoInvoice"
+        "201":
+          description: New TaxRIS demo invoice created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisDemoInvoice"
+        "400":
+          description: Missing required `calculationId`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Database error while submitting invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorWithDetailResponse"
+
+  /taxris/status/{trackingNumber}:
+    get:
+      operationId: getTaxrisDemoInvoiceStatus
+      tags: [tax]
+      summary: Get TaxRIS demo invoice status by tracking number
+      parameters:
+        - name: trackingNumber
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Invoice tracking number (e.g. `TRX-2025-12345`).
+      responses:
+        "200":
+          description: TaxRIS demo invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisDemoInvoice"
+        "404":
+          description: Invoice not found in TaxRIS
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Database error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorWithDetailResponse"
+
+  /taxris/simulate-payment/{trackingNumber}:
+    post:
+      operationId: simulateTaxrisDemoPayment
+      tags: [tax]
+      summary: Simulate payment of a TaxRIS demo invoice
+      description: |
+        Marks the invoice with the given tracking number as paid and
+        assigns a generated payment reference. If the invoice is already
+        marked `paid`, the existing record is returned unchanged.
+      parameters:
+        - name: trackingNumber
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Invoice tracking number.
+      responses:
+        "200":
+          description: TaxRIS demo invoice (paid or already-paid state)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisDemoInvoice"
+        "404":
+          description: Invoice not found in TaxRIS
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Database error while simulating payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorWithDetailResponse"
+
+  /taxris-sandbox/calculations/{id}/payload-preview:
+    get:
+      operationId: getTaxrisSandboxPayloadPreview
+      tags: [tax]
+      summary: Preview the TaxRIS sandbox create-debt payload for a calculation
+      description: |
+        Builds the TaxRIS create-debt payload for the given calculation
+        using optional overrides for HS code, license number and exchange
+        rate. Reports any missing required fields and conversion warnings
+        without calling the upstream TaxRIS service.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Calculation identifier (URL-encoded; leading `#` is tolerated).
+        - name: hsCode
+          in: query
+          required: false
+          schema:
+            type: string
+          description: HS code override applied to the generated payload.
+        - name: licenseNumber
+          in: query
+          required: false
+          schema:
+            type: string
+          description: License number override applied to the generated payload.
+        - name: exchangeRate
+          in: query
+          required: false
+          schema:
+            type: string
+          description: USD-to-LAK exchange rate override (numeric string).
+      responses:
+        "200":
+          description: Generated payload preview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxPayloadPreview"
+        "404":
+          description: Calculation not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error while building the payload preview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /taxris-sandbox/calculations/{id}/records:
+    get:
+      operationId: listTaxrisSandboxRecordsByCalculation
+      tags: [tax]
+      summary: List TaxRIS sandbox debt records for a calculation
+      description: |
+        Returns all TaxRIS sandbox debt records matching the given
+        calculation id (with or without a leading `#`), or whose
+        `mts_reference_id` matches the normalized id, sorted by most
+        recently updated first.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Calculation identifier (URL-encoded; leading `#` is tolerated).
+      responses:
+        "200":
+          description: Matching TaxRIS sandbox debt records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxDebtListResponse"
+        "500":
+          description: Server error while loading records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /taxris-sandbox/calculations/{id}/create-debt:
+    post:
+      operationId: createTaxrisSandboxDebt
+      tags: [tax]
+      summary: Submit a TaxRIS sandbox create-debt request for a calculation
+      description: |
+        Builds a TaxRIS create-debt payload (using optional overrides) and
+        sends it to the configured TaxRIS sandbox endpoint. Persists a
+        sandbox debt record reflecting the request, response, and inferred
+        status. If required environment configuration is missing or the
+        payload is incomplete, a draft record is stored and a 400 is
+        returned.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Calculation identifier (URL-encoded; leading `#` is tolerated).
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaxrisSandboxCreateDebtRequest"
+      responses:
+        "200":
+          description: TaxRIS sandbox create-debt succeeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxCreateDebtResponse"
+        "400":
+          description: Payload not ready (missing fields or missing TaxRIS configuration)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxCreateDebtErrorResponse"
+        "404":
+          description: Calculation not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: TaxRIS upstream error while submitting create-debt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxCreateDebtErrorResponse"
+
+  /taxris-sandbox/records/{id}/poll-status:
+    post:
+      operationId: pollTaxrisSandboxRecordStatus
+      tags: [tax]
+      summary: Poll the TaxRIS sandbox for a bill's current status
+      description: |
+        Calls the TaxRIS sandbox bill-status endpoint for the bill linked
+        to the given sandbox record id, updates the persisted record with
+        the latest status, paid_at, and receipt number, and returns the
+        upstream response.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Numeric `taxris_sandbox_debts` record id.
+      responses:
+        "200":
+          description: Sandbox record polled successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxPollStatusResponse"
+        "400":
+          description: Invalid record id, record has no bill_id, or TaxRIS configuration is missing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: TaxRIS sandbox record not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: TaxRIS upstream error while polling
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /v1/ris/update-status:
+    post:
+      operationId: receiveTaxrisSandboxUpdateStatus
+      tags: [tax]
+      summary: TaxRIS callback to update sandbox debt status
+      description: |
+        Inbound callback from TaxRIS for the sandbox environment.
+        Authenticated by the `x-api-key` header (when `TAXRIS_MTS_API_KEY`
+        is configured) and optionally restricted to allowed source IPs
+        (`TAXRIS_CALLBACK_ALLOWED_IPS`). Updates the matching sandbox
+        debt record (by `mts_reference_id` and/or `bill_id`) with the
+        latest event status, paid timestamp, receipt number, and bank
+        reference.
+      parameters:
+        - name: x-api-key
+          in: header
+          required: false
+          schema:
+            type: string
+          description: Shared API key when `TAXRIS_MTS_API_KEY` is configured.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaxrisSandboxCallbackRequest"
+      responses:
+        "200":
+          description: Callback accepted (matched or unmatched)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxrisSandboxCallbackResponse"
+        "400":
+          description: Missing `mts_reference_id` and `bill_id`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Invalid or missing API key
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Source IP not allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Unexpected server error while processing callback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+schemas:
+  ErrorResponse:
+    type: object
+    properties:
+      error:
+        type: string
+    required: [error]
+
+  ErrorWithDetailResponse:
+    type: object
+    properties:
+      error:
+        type: string
+      detail:
+        type: string
+    required: [error]
+
+  # --- Tax overview ---------------------------------------------------------
+
+  TaxOverviewAssessmentRecord:
+    type: object
+    properties:
+      id:
+        type: integer
+      company:
+        type: string
+        description: Company name in Lao script (falls back to "Company").
+      companyEn:
+        type: string
+      taxType:
+        type: string
+        description: Localized tax type label in Lao.
+      taxTypeEn:
+        type: string
+        description: Tax type label in English.
+      assessed:
+        type: number
+      paid:
+        type: number
+      balance:
+        type: number
+      dueDate:
+        type: string
+        description: ISO date (`YYYY-MM-DD`) or `"N/A"` when no due date exists.
+      status:
+        type: string
+        nullable: true
+    required:
+      - id
+      - company
+      - companyEn
+      - taxType
+      - taxTypeEn
+      - assessed
+      - paid
+      - balance
+      - dueDate
+
+  TaxOverviewKpiCard:
+    type: object
+    properties:
+      id:
+        type: string
+      labelLo:
+        type: string
+      labelEn:
+        type: string
+      value:
+        type: number
+      change:
+        type: string
+      up:
+        type: boolean
+      icon:
+        type: string
+      color:
+        type: string
+      iconColor:
+        type: string
+      isPercent:
+        type: boolean
+    required:
+      - id
+      - labelLo
+      - labelEn
+      - value
+      - change
+      - up
+      - icon
+      - color
+      - iconColor
+
+  TaxOverviewTaxByType:
+    type: object
+    properties:
+      name:
+        type: string
+      nameEn:
+        type: string
+      value:
+        type: number
+      color:
+        type: string
+    required: [name, nameEn, value, color]
+
+  TaxOverviewMonthlyCollection:
+    type: object
+    properties:
+      month:
+        type: string
+      monthEn:
+        type: string
+      target:
+        type: number
+      collected:
+        type: number
+    required: [month, monthEn, target, collected]
+
+  TaxOverviewTaxTrend:
+    type: object
+    properties:
+      month:
+        type: string
+      monthEn:
+        type: string
+      profitTax:
+        type: number
+      incomeTax:
+        type: number
+      vat:
+        type: number
+      exportTax:
+        type: number
+    required: [month, monthEn, profitTax, incomeTax, vat, exportTax]
+
+  TaxOverviewTopTaxpayer:
+    type: object
+    properties:
+      rank:
+        type: integer
+      company:
+        type: string
+      companyEn:
+        type: string
+      mineral:
+        type: string
+      mineralEn:
+        type: string
+      taxType:
+        type: string
+      taxTypeEn:
+        type: string
+      annualTax:
+        type: number
+      status:
+        type: string
+    required:
+      - rank
+      - company
+      - companyEn
+      - mineral
+      - mineralEn
+      - taxType
+      - taxTypeEn
+      - annualTax
+      - status
+
+  TaxOverviewMineralTaxData:
+    type: object
+    properties:
+      mineral:
+        type: string
+      mineralEn:
+        type: string
+      tax:
+        type: number
+      color:
+        type: string
+    required: [mineral, mineralEn, tax, color]
+
+  TaxOverviewRecentTransaction:
+    type: object
+    properties:
+      id:
+        type: integer
+      company:
+        type: string
+      mineral:
+        type: string
+      amount:
+        type: number
+      taxType:
+        type: string
+      status:
+        type: string
+      time:
+        type: string
+    required: [id, company, mineral, amount, taxType, status, time]
+
+  TaxOverviewData:
+    type: object
+    properties:
+      TAX_ASSESSMENT_RECORDS:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewAssessmentRecord"
+      KPI_CARDS:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewKpiCard"
+      TAX_BY_TYPE:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewTaxByType"
+      MONTHLY_COLLECTION:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewMonthlyCollection"
+      TAX_TREND:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewTaxTrend"
+      TOP_TAXPAYERS:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewTopTaxpayer"
+      MINERAL_TAX_DATA:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewMineralTaxData"
+      RECENT_TRANSACTIONS:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxOverviewRecentTransaction"
+    required:
+      - TAX_ASSESSMENT_RECORDS
+      - KPI_CARDS
+      - TAX_BY_TYPE
+      - MONTHLY_COLLECTION
+      - TAX_TREND
+      - TOP_TAXPAYERS
+      - MINERAL_TAX_DATA
+      - RECENT_TRANSACTIONS
+
+  TaxOverviewResponse:
+    type: object
+    properties:
+      success:
+        type: boolean
+      data:
+        $ref: "#/components/schemas/TaxOverviewData"
+    required: [success, data]
+
+  # --- Customs declarations -------------------------------------------------
+
+  CustomsDeclaration:
+    type: object
+    description: A single row from the `customs_declarations` table.
+    properties:
+      id:
+        type: integer
+      year:
+        type: integer
+      tin:
+        type: string
+      instanceId:
+        type: string
+        nullable: true
+      customsOffice:
+        type: string
+        nullable: true
+      declarationType:
+        type: string
+        nullable: true
+        description: Three-letter declaration type code (`EXP`, `IMP`, `TRA`, ...).
+      regNumber:
+        type: string
+        nullable: true
+      regDate:
+        type: string
+        format: date-time
+        nullable: true
+      companyName:
+        type: string
+        nullable: true
+      importerName:
+        type: string
+        nullable: true
+      locationInfo:
+        type: string
+        nullable: true
+      vehicleType:
+        type: string
+        nullable: true
+      vehiclePlate:
+        type: string
+        nullable: true
+      originCountry:
+        type: string
+        nullable: true
+      destinationCountry:
+        type: string
+        nullable: true
+      goodsDescription:
+        type: string
+        nullable: true
+      grossWeight:
+        type: string
+        nullable: true
+        description: Numeric stored as string (drizzle `numeric`).
+      netWeight:
+        type: string
+        nullable: true
+      hsCode:
+        type: string
+        nullable: true
+      hsExt:
+        type: string
+        nullable: true
+      quantity:
+        type: string
+        nullable: true
+      quantityUnit:
+        type: string
+        nullable: true
+      cdRate:
+        type: string
+        nullable: true
+      cdAmount:
+        type: string
+        nullable: true
+      excRate:
+        type: string
+        nullable: true
+      excAmount:
+        type: string
+        nullable: true
+      vatRate:
+        type: string
+        nullable: true
+      vatAmount:
+        type: string
+        nullable: true
+      btRate:
+        type: string
+        nullable: true
+      btAmount:
+        type: string
+        nullable: true
+      exdRate:
+        type: string
+        nullable: true
+      exdAmount:
+        type: string
+        nullable: true
+      edrRate:
+        type: string
+        nullable: true
+      edrAmount:
+        type: string
+        nullable: true
+      totalTax:
+        type: string
+        nullable: true
+      invoiceAmountFcx:
+        type: string
+        nullable: true
+      invoiceAmountNmu:
+        type: string
+        nullable: true
+      currencyCode:
+        type: string
+        nullable: true
+      currencyRate:
+        type: string
+        nullable: true
+      status:
+        type: string
+        nullable: true
+      receiptNumber:
+        type: string
+        nullable: true
+      receiptDate:
+        type: string
+        format: date-time
+        nullable: true
+      assessmentNumber:
+        type: string
+        nullable: true
+      assessmentDate:
+        type: string
+        format: date-time
+        nullable: true
+      exporterCode:
+        type: string
+        nullable: true
+      exporterName:
+        type: string
+        nullable: true
+      rawData:
+        nullable: true
+        description: Raw JSON snapshot from the source system.
+      createdAt:
+        type: string
+        format: date-time
+        nullable: true
+    required: [id, year, tin]
+
+  CustomsDeclarationListResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      count:
+        type: integer
+        description: Number of items returned in `data`.
+      total:
+        type: integer
+        description: Total number of matching declarations (ignoring limit/offset).
+      data:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsDeclaration"
+    required: [status, count, total, data]
+
+  CustomsDeclarationResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        $ref: "#/components/schemas/CustomsDeclaration"
+    required: [status, data]
+
+  # --- Customs summary ------------------------------------------------------
+
+  CustomsSummaryStats:
+    type: object
+    properties:
+      totalTax:
+        type: number
+        description: Sum of `invoice_amount_nmu` (with computed fallback) across all declaration types.
+      exRecords:
+        type: integer
+        description: Count of declarations whose type starts with `EX`.
+      exValue:
+        type: number
+        description: Sum of `invoice_amount_fcx` for export declarations.
+      imRecords:
+        type: integer
+        description: Count of declarations whose type starts with `IM`.
+      imValue:
+        type: number
+        description: Sum of `invoice_amount_fcx` for import declarations.
+    required: [totalTax, exRecords, exValue, imRecords, imValue]
+
+  CustomsSummaryResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        $ref: "#/components/schemas/CustomsSummaryStats"
+    required: [status, data]
+
+  # --- Customs overview (sample records) -----------------------------------
+
+  CustomsOverviewExportRecord:
+    type: object
+    properties:
+      id:
+        type: string
+      date:
+        type: string
+        format: date
+      declNo:
+        type: string
+      company:
+        type: string
+      mineral:
+        type: string
+      quantityTons:
+        type: number
+      checkpoint:
+        type: string
+      dutyUsd:
+        type: number
+      status:
+        type: string
+        description: Lifecycle status (`cleared`, `pending`, `overdue`, ...).
+    required:
+      - id
+      - date
+      - declNo
+      - company
+      - mineral
+      - quantityTons
+      - checkpoint
+      - dutyUsd
+      - status
+
+  CustomsOverviewImportRecord:
+    type: object
+    properties:
+      id:
+        type: string
+      date:
+        type: string
+        format: date
+      declNo:
+        type: string
+      company:
+        type: string
+      items:
+        type: string
+      cifUsd:
+        type: number
+      dutyUsd:
+        type: number
+      status:
+        type: string
+    required:
+      - id
+      - date
+      - declNo
+      - company
+      - items
+      - cifUsd
+      - dutyUsd
+      - status
+
+  CustomsOverviewData:
+    type: object
+    properties:
+      EXPORT_RECORDS:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsOverviewExportRecord"
+      IMPORT_RECORDS:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsOverviewImportRecord"
+    required: [EXPORT_RECORDS, IMPORT_RECORDS]
+
+  CustomsOverviewResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        $ref: "#/components/schemas/CustomsOverviewData"
+    required: [status, data]
+
+  # --- Customs dashboard ----------------------------------------------------
+
+  CustomsDashboardMonthlyCustoms:
+    type: object
+    properties:
+      month:
+        type: string
+      monthEn:
+        type: string
+      export:
+        type: number
+      import:
+        type: number
+    required: [month, monthEn, export, import]
+
+  CustomsDashboardDutyByMineral:
+    type: object
+    properties:
+      name:
+        type: string
+      nameEn:
+        type: string
+      value:
+        type: number
+      color:
+        type: string
+    required: [name, nameEn, value, color]
+
+  CustomsDashboardExportImportTrend:
+    type: object
+    properties:
+      month:
+        type: string
+      monthEn:
+        type: string
+      exportDuty:
+        type: number
+      importDuty:
+        type: number
+    required: [month, monthEn, exportDuty, importDuty]
+
+  CustomsDashboardDeclaration:
+    type: object
+    properties:
+      id:
+        type: integer
+      companyLo:
+        type: string
+      companyEn:
+        type: string
+      mineralLo:
+        type: string
+      mineralEn:
+        type: string
+      exportValue:
+        type: number
+      dutyRate:
+        type: number
+      dutyAmount:
+        type: number
+      borderPostLo:
+        type: string
+      borderPostEn:
+        type: string
+      date:
+        type: string
+        format: date
+      status:
+        type: string
+    required:
+      - id
+      - companyLo
+      - companyEn
+      - mineralLo
+      - mineralEn
+      - exportValue
+      - dutyRate
+      - dutyAmount
+      - borderPostLo
+      - borderPostEn
+      - date
+      - status
+
+  CustomsDashboardBorderPost:
+    type: object
+    properties:
+      id:
+        type: integer
+      nameLo:
+        type: string
+      nameEn:
+        type: string
+      totalDeclarations:
+        type: integer
+      totalDuty:
+        type: number
+      complianceRate:
+        type: number
+    required: [id, nameLo, nameEn, totalDeclarations, totalDuty, complianceRate]
+
+  CustomsDashboardData:
+    type: object
+    properties:
+      MONTHLY_CUSTOMS:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsDashboardMonthlyCustoms"
+      DUTY_BY_MINERAL:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsDashboardDutyByMineral"
+      EXPORT_IMPORT_TREND:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsDashboardExportImportTrend"
+      CUSTOMS_DECLARATIONS:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsDashboardDeclaration"
+      BORDER_POSTS:
+        type: array
+        items:
+          $ref: "#/components/schemas/CustomsDashboardBorderPost"
+    required:
+      - MONTHLY_CUSTOMS
+      - DUTY_BY_MINERAL
+      - EXPORT_IMPORT_TREND
+      - CUSTOMS_DECLARATIONS
+      - BORDER_POSTS
+
+  CustomsDashboardResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        $ref: "#/components/schemas/CustomsDashboardData"
+    required: [status, data]
+
+  # --- TaxRIS demo ----------------------------------------------------------
+
+  TaxrisDemoSubmitInvoiceRequest:
+    type: object
+    description: Body for `POST /taxris/submit-invoice`.
+    properties:
+      calculationId:
+        type: string
+        description: Required. Identifier of the source calculation.
+      company:
+        type: string
+        description: Defaults to `"Unknown Company"` if omitted.
+      companyTin:
+        type: string
+        description: Defaults to `"0000000"` if omitted.
+      mineral:
+        type: string
+        description: Defaults to `"Unknown Mineral"` if omitted.
+      amount:
+        type: number
+        description: Defaults to `0` if omitted or not a number.
+    required: [calculationId]
+
+  TaxrisDemoInvoice:
+    type: object
+    properties:
+      trackingNumber:
+        type: string
+      calculationId:
+        type: string
+      company:
+        type: string
+        nullable: true
+      companyTin:
+        type: string
+        nullable: true
+      mineral:
+        type: string
+        nullable: true
+      amount:
+        type: string
+        description: Numeric amount stored as string (drizzle `numeric`).
+        nullable: true
+      currency:
+        type: string
+        nullable: true
+        description: Currency code (defaults to `LAK`).
+      status:
+        type: string
+        description: Invoice status (`pending` or `paid`).
+      submittedAt:
+        type: string
+        format: date-time
+        nullable: true
+      paidAt:
+        type: string
+        format: date-time
+        nullable: true
+      paymentRef:
+        type: string
+        nullable: true
+    required: [trackingNumber, calculationId, status]
+
+  # --- TaxRIS sandbox -------------------------------------------------------
+
+  TaxrisSandboxMineralItem:
+    type: object
+    properties:
+      mineral_type:
+        type: string
+      quantity_tons:
+        type: number
+      mineral_quality_percent:
+        type: number
+      resource_rate_percent:
+        type: number
+      actual_price_usd_per_ton:
+        type: number
+      calculated_resource_value:
+        type: number
+      calculated_tax:
+        type: number
+      total_payable_usd:
+        type: number
+    required:
+      - mineral_type
+      - quantity_tons
+      - mineral_quality_percent
+      - resource_rate_percent
+      - actual_price_usd_per_ton
+      - calculated_resource_value
+      - calculated_tax
+      - total_payable_usd
+
+  TaxrisSandboxCreateDebtPayload:
+    type: object
+    properties:
+      mts_reference_id:
+        type: string
+      tin:
+        type: string
+      company_name:
+        type: string
+      document_number:
+        type: string
+      hs_code:
+        type: string
+      calculation_date:
+        type: string
+        format: date
+      license_number:
+        type: string
+      mineral_items:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxrisSandboxMineralItem"
+      total_payable_usd:
+        type: number
+      exchange_rate:
+        type: number
+      total_payable_lak:
+        type: number
+    required:
+      - mts_reference_id
+      - tin
+      - company_name
+      - document_number
+      - hs_code
+      - calculation_date
+      - license_number
+      - mineral_items
+      - total_payable_usd
+      - exchange_rate
+      - total_payable_lak
+
+  TaxrisSandboxPayloadPreview:
+    type: object
+    properties:
+      environment:
+        type: string
+        description: TaxRIS environment (`sandbox` or `production`).
+      ready:
+        type: boolean
+      missingFields:
+        type: array
+        items:
+          type: string
+      warnings:
+        type: array
+        items:
+          type: string
+      payload:
+        $ref: "#/components/schemas/TaxrisSandboxCreateDebtPayload"
+    required: [environment, ready, missingFields, warnings, payload]
+
+  TaxrisSandboxStatus:
+    type: string
+    enum:
+      - draft
+      - sent
+      - pending
+      - paid
+      - overdue
+      - cancelled
+      - rejected
+      - duplicate
+      - failed
+
+  TaxrisSandboxDebt:
+    type: object
+    description: Row from the `taxris_sandbox_debts` table.
+    properties:
+      id:
+        type: integer
+      environment:
+        type: string
+      calculation_id:
+        type: string
+      mts_reference_id:
+        type: string
+      document_number:
+        type: string
+        nullable: true
+      tin:
+        type: string
+        nullable: true
+      company_name:
+        type: string
+        nullable: true
+      request_payload:
+        nullable: true
+      response_payload:
+        nullable: true
+      last_callback_payload:
+        nullable: true
+      ris_debt_id:
+        type: string
+        nullable: true
+      bill_id:
+        type: string
+        nullable: true
+      status:
+        $ref: "#/components/schemas/TaxrisSandboxStatus"
+      last_error:
+        type: string
+        nullable: true
+      submitted_at:
+        type: string
+        format: date-time
+        nullable: true
+      paid_at:
+        type: string
+        format: date-time
+        nullable: true
+      receipt_number:
+        type: string
+        nullable: true
+      bank_reference:
+        type: string
+        nullable: true
+      created_at:
+        type: string
+        format: date-time
+      updated_at:
+        type: string
+        format: date-time
+    required:
+      - id
+      - environment
+      - calculation_id
+      - mts_reference_id
+      - status
+      - created_at
+      - updated_at
+
+  TaxrisSandboxDebtListResponse:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/components/schemas/TaxrisSandboxDebt"
+    required: [data]
+
+  TaxrisSandboxCreateDebtRequest:
+    type: object
+    description: |
+      Optional overrides applied while building the TaxRIS payload.
+      Falls back to environment defaults when omitted.
+    properties:
+      hsCode:
+        type: string
+      licenseNumber:
+        type: string
+      exchangeRate:
+        oneOf:
+          - type: number
+          - type: string
+
+  TaxrisSandboxCreateDebtResponse:
+    type: object
+    description: Success body when the TaxRIS create-debt call returns 2xx.
+    properties:
+      recordId:
+        type: integer
+        nullable: true
+      status:
+        $ref: "#/components/schemas/TaxrisSandboxStatus"
+      responseStatus:
+        type: integer
+        nullable: true
+      responseBody:
+        nullable: true
+      ready:
+        type: boolean
+      missingFields:
+        type: array
+        items:
+          type: string
+      warnings:
+        type: array
+        items:
+          type: string
+      payload:
+        $ref: "#/components/schemas/TaxrisSandboxCreateDebtPayload"
+    required: [status, ready, missingFields, warnings, payload]
+
+  TaxrisSandboxCreateDebtErrorResponse:
+    type: object
+    description: |
+      Error/draft body when the request body is incomplete, TaxRIS
+      configuration is missing, or the upstream call fails.
+    properties:
+      error:
+        type: string
+      recordId:
+        type: integer
+        nullable: true
+      ready:
+        type: boolean
+      missingFields:
+        type: array
+        items:
+          type: string
+      warnings:
+        type: array
+        items:
+          type: string
+      payload:
+        $ref: "#/components/schemas/TaxrisSandboxCreateDebtPayload"
+    required: [ready, missingFields, warnings, payload]
+
+  TaxrisSandboxPollStatusResponse:
+    type: object
+    properties:
+      recordId:
+        type: integer
+      status:
+        $ref: "#/components/schemas/TaxrisSandboxStatus"
+      responseStatus:
+        type: integer
+      responseBody:
+        nullable: true
+    required: [recordId, status, responseStatus]
+
+  TaxrisSandboxCallbackRequest:
+    type: object
+    description: Inbound TaxRIS callback payload.
+    properties:
+      mts_reference_id:
+        type: string
+        description: Either `mts_reference_id` or `bill_id` must be supplied.
+      bill_id:
+        type: string
+      receipt_number:
+        type: string
+      bank_reference:
+        type: string
+      paid_at:
+        type: string
+        format: date-time
+      event:
+        type: string
+        description: Upstream event name (e.g. `payment.completed`). Defaults to `payment.completed`.
+
+  TaxrisSandboxCallbackResponse:
+    type: object
+    properties:
+      status:
+        type: integer
+        example: 200
+      message:
+        type: string
+        example: ok
+      sandbox:
+        type: boolean
+      matched:
+        type: boolean
+      recordIds:
+        type: array
+        items:
+          type: integer
+    required: [status, message, sandbox, matched, recordIds]

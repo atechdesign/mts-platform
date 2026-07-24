@@ -1,0 +1,1296 @@
+paths:
+  # ── master-data.ts (mounted at /api/master-data) ───────────────────────────
+  /master-data:
+    get:
+      operationId: getMasterDataAll
+      tags: [master-data]
+      summary: Get all master data grouped by category
+      description: Returns minerals, provinces, rates, and units sourced from master_data table.
+      responses:
+        "200":
+          description: All master data grouped by category
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/MasterDataAll"
+                required: [status, data]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /master-data/esignature-approval:
+    get:
+      operationId: getMasterDataEsignatureApproval
+      tags: [master-data]
+      summary: Get e-signature approval mock dashboard data
+      description: Returns chart series and table rows for the e-signature approval dashboard (mock data).
+      responses:
+        "200":
+          description: E-signature approval chart and rows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/MasterDataEsignatureApproval"
+                required: [status, data]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /master-data/companies:
+    get:
+      operationId: listMasterDataCompanies
+      tags: [master-data]
+      summary: List companies with aggregated filing / tax category summary
+      description: Aggregates LaoFiDA company info, filings, and tax detail rows. Supports optional year/tin filter and a search string applied across tin/company name/road name.
+      parameters:
+        - in: query
+          name: year
+          required: false
+          schema:
+            type: integer
+        - in: query
+          name: tin
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: search
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Aggregated companies list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  total:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/MasterDataCompanySummary"
+                required: [success, total, data]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /master-data/companies/{tin}:
+    get:
+      operationId: getMasterDataCompanyByTin
+      tags: [master-data]
+      summary: Get a single company by TIN with filings grouped by year and customs count
+      parameters:
+        - in: path
+          name: tin
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Company detail with filings_by_year and customs_count
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: "#/components/schemas/MasterDataCompanyDetail"
+                required: [success, data]
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /master-data/filings:
+    get:
+      operationId: listMasterDataFilings
+      tags: [master-data]
+      summary: List tax filings (paginated) with optional filters
+      description: Returns paginated rows derived from LaoFiDA tax detail + filing tables.
+      parameters:
+        - in: query
+          name: year
+          required: false
+          schema:
+            type: integer
+        - in: query
+          name: tax_category_code
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: tin
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: filing_type
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: page
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+      responses:
+        "200":
+          description: Paginated tax filings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+                  pages:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/MasterDataFiling"
+                required: [success, total, page, limit, pages, data]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /master-data/customs:
+    get:
+      operationId: listMasterDataCustoms
+      tags: [master-data]
+      summary: List customs declarations (paginated) with optional filters
+      description: Aggregates LaoFiDA smart-tax (customs) rows joined to company info. Supports year/tin/type (IM/EX) filters.
+      parameters:
+        - in: query
+          name: year
+          required: false
+          schema:
+            type: integer
+        - in: query
+          name: tin
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: type
+          required: false
+          description: Filter by ide_typ_sad (e.g. IM, EX). Case-insensitive.
+          schema:
+            type: string
+        - in: query
+          name: page
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+      responses:
+        "200":
+          description: Paginated customs declarations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+                  pages:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/MasterDataCustomsEntry"
+                required: [success, total, page, limit, pages, data]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /master-data/summary:
+    get:
+      operationId: getMasterDataSummary
+      tags: [master-data]
+      summary: Aggregate summary for master-data dashboard
+      description: Totals (paid, companies, filings, customs), by-category and by-year breakdowns, plus top-10 companies.
+      parameters:
+        - in: query
+          name: year
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Master-data summary aggregates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: "#/components/schemas/MasterDataSummary"
+                required: [success, data]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  # ── resources.ts (mounted at /api) ─────────────────────────────────────────
+  /minerals:
+    get:
+      operationId: listResourceMinerals
+      tags: [master-data]
+      summary: List configured minerals
+      description: Returns the seeded `resources.minerals` system config (default mineral list on first read).
+      responses:
+        "200":
+          description: Minerals list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ResourceMineral"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      operationId: createResourceMineral
+      tags: [master-data]
+      summary: Append a new mineral
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceMineralCreateInput"
+      responses:
+        "201":
+          description: Created mineral
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceMineral"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /minerals/{id}:
+    patch:
+      operationId: updateResourceMineral
+      tags: [master-data]
+      summary: Update a mineral by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceMineralUpdateInput"
+      responses:
+        "200":
+          description: Updated mineral
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceMineral"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: deleteResourceMineral
+      tags: [master-data]
+      summary: Delete a mineral by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Mineral deleted
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /concession-payments:
+    get:
+      operationId: listResourceConcessionPayments
+      tags: [master-data]
+      summary: List concession payments
+      description: Returns concession payments from the `resources.concession_payments` system config. Filters by companyId when provided.
+      parameters:
+        - in: query
+          name: companyId
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Concession payments list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ResourceConcessionPayment"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      operationId: createResourceConcessionPayment
+      tags: [master-data]
+      summary: Create a concession payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceConcessionPaymentCreateInput"
+      responses:
+        "201":
+          description: Created concession payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceConcessionPayment"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /concession-payments/{id}:
+    patch:
+      operationId: updateResourceConcessionPayment
+      tags: [master-data]
+      summary: Update a concession payment by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceConcessionPaymentUpdateInput"
+      responses:
+        "200":
+          description: Updated concession payment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceConcessionPayment"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: deleteResourceConcessionPayment
+      tags: [master-data]
+      summary: Delete a concession payment by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Concession payment deleted
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /iron-ore-config:
+    get:
+      operationId: getResourceIronOreConfig
+      tags: [master-data]
+      summary: Get iron ore configuration
+      description: Returns the freeform JSON `resources.iron_ore_config` system config, or null when unset.
+      responses:
+        "200":
+          description: Iron ore config object (or null)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceIronOreConfig"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    put:
+      operationId: updateResourceIronOreConfig
+      tags: [master-data]
+      summary: Save iron ore configuration
+      description: Replaces the iron ore config; server stamps `updatedAt` automatically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Saved iron ore config (with server-stamped updatedAt)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceIronOreConfig"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /iron-ore-price:
+    get:
+      operationId: getResourceIronOrePrice
+      tags: [master-data]
+      summary: Compute iron-ore price for a given Fe quality
+      description: Returns a tiered USD/mt price computed from live (with fallback) Metal.com / FT Markets / Investing.com source prices and the provided quality percentage.
+      parameters:
+        - in: query
+          name: quality
+          required: true
+          description: Fe content percentage (1-100).
+          schema:
+            type: number
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Iron ore quality-based price
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceIronOrePrice"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /lme-price:
+    get:
+      operationId: getResourceLmePrice
+      tags: [master-data]
+      summary: Get latest LME-style base-metal price (USD/mt)
+      description: Returns a USD/mt price for one of `copper`, `zinc`, `tin`, `lead`, `nickel`, sourced through Yahoo Finance → Stooq → constant fallback. Cached for 60 seconds.
+      parameters:
+        - in: query
+          name: type
+          required: true
+          schema:
+            type: string
+            enum: [copper, zinc, tin, lead, nickel]
+      responses:
+        "200":
+          description: LME-style metal price
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceLmePrice"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /potash-price:
+    get:
+      operationId: getResourcePotashPrice
+      tags: [master-data]
+      summary: Get latest Sunsirs KCl price converted to USD
+      description: Scrapes Sunsirs KCl (potash) yuan price and the open.er-api.com CNY/USD rate. Cached for 120 seconds. Falls back to constants when sources are unreachable.
+      responses:
+        "200":
+          description: Potash price in yuan and USD
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourcePotashPrice"
+
+  /gold-price:
+    get:
+      operationId: getResourceGoldPrice
+      tags: [master-data]
+      summary: Get latest COMEX gold futures price (USD/oz)
+      description: Returns synthetic bid/ask (±$0.50) around the COMEX GC=F spot, sourced via Yahoo Finance → Stooq → fallback constant. Cached for 60 seconds.
+      responses:
+        "200":
+          description: Gold price
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceGoldPrice"
+
+  /admin-mineral-price:
+    get:
+      operationId: getResourceAdminMineralPrice
+      tags: [master-data]
+      summary: Get admin-defined mineral prices
+      description: With `type`, returns a single mineral price wrapper; without it, returns the whole price map.
+      parameters:
+        - in: query
+          name: type
+          required: false
+          description: When provided, return only that mineral type's price wrapped with metadata.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Either the full mineral price map or a single typed price wrapper
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ResourceAdminMineralPriceMap"
+                  - $ref: "#/components/schemas/ResourceMineralPriceLookup"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    put:
+      operationId: updateResourceAdminMineralPrices
+      tags: [master-data]
+      summary: Merge admin-defined mineral prices
+      description: "Body is a `{ key: priceNumber }` map merged on top of the existing config."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceAdminMineralPriceMap"
+      responses:
+        "200":
+          description: Merged admin mineral price map
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  prices:
+                    $ref: "#/components/schemas/ResourceAdminMineralPriceMap"
+                required: [success, prices]
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /mineral-price:
+    get:
+      operationId: getResourceMineralPrice
+      tags: [master-data]
+      summary: Generic mineral price dispatcher
+      description: Front-end-friendly dispatcher. Redirects (302) to `/gold-price`, `/lme-price`, `/potash-price`, or `/iron-ore-price` based on `type`. For iron without `quality`, or gemstone / custom types, returns the admin price; otherwise 404 with the available type list.
+      parameters:
+        - in: query
+          name: type
+          required: true
+          description: Mineral identifier (English or Lao). E.g. `gold`, `copper`, `potash`, `iron`, `lignite`.
+          schema:
+            type: string
+        - in: query
+          name: quality
+          required: false
+          description: Required only for iron ore tier pricing; forwarded to `/iron-ore-price`.
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Admin-priced mineral lookup (when no redirect path matched)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceMineralPriceLookup"
+        "302":
+          description: Redirect to a specialised price endpoint (gold/lme/potash/iron-ore)
+        "404":
+          description: Mineral type not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResourceMineralPriceNotFound"
+
+schemas:
+  # ── master-data.ts schemas ────────────────────────────────────────────────
+  MasterDataLookupItem:
+    type: object
+    properties:
+      id:
+        type: integer
+      nameLao:
+        type: string
+        nullable: true
+      nameEn:
+        type: string
+      code:
+        type: string
+        nullable: true
+      status:
+        type: string
+        description: "Derived from isActive. For rates: active|expired; otherwise active|inactive."
+    additionalProperties: true
+    required: [id, nameEn, status]
+
+  MasterDataAll:
+    type: object
+    properties:
+      minerals:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataLookupItem"
+      provinces:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataLookupItem"
+      rates:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataLookupItem"
+      units:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataLookupItem"
+    required: [minerals, provinces, rates, units]
+
+  MasterDataEsignatureChartEntry:
+    type: object
+    properties:
+      m:
+        type: string
+        description: Month label in Lao.
+      mEn:
+        type: string
+        description: Month label in English.
+      signed:
+        type: integer
+      rejected:
+        type: integer
+    required: [m, mEn, signed, rejected]
+
+  MasterDataEsignatureRow:
+    type: object
+    properties:
+      id:
+        type: integer
+      docId:
+        type: string
+      certId:
+        type: string
+      type:
+        type: string
+      typeEn:
+        type: string
+      company:
+        type: string
+      companyEn:
+        type: string
+      submitted:
+        type: string
+      level:
+        type: string
+      levelEn:
+        type: string
+      assignee:
+        type: string
+      assigneeEn:
+        type: string
+      status:
+        type: string
+        enum: [pending, signed, in-review]
+      priority:
+        type: string
+        enum: [high, normal]
+    required: [id, docId, certId, type, company, submitted, level, assignee, status, priority]
+
+  MasterDataEsignatureApproval:
+    type: object
+    properties:
+      CHART:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataEsignatureChartEntry"
+      ROWS:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataEsignatureRow"
+    required: [CHART, ROWS]
+
+  MasterDataCategorySummary:
+    type: object
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+      total:
+        type: number
+      count:
+        type: integer
+    required: [code, name, total, count]
+
+  MasterDataCompanySummary:
+    type: object
+    properties:
+      tin:
+        type: string
+      co_nm:
+        type: string
+      hp_no:
+        type: string
+      nat_tp:
+        type: string
+      road_nm:
+        type: string
+      taxr_fam_nm:
+        type: string
+      taxr_gv_nm:
+        type: string
+      busn_opr_stat_tp:
+        type: string
+      business_type:
+        type: string
+      years:
+        type: array
+        items:
+          type: integer
+      total_paid:
+        type: number
+      filing_count:
+        type: integer
+      category_summary:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataCategorySummary"
+    required:
+      - tin
+      - co_nm
+      - years
+      - total_paid
+      - filing_count
+      - category_summary
+
+  MasterDataCompanyFilingByYearItem:
+    type: object
+    properties:
+      id:
+        type: integer
+      barcd:
+        type: string
+        nullable: true
+      filing_type:
+        type: string
+        nullable: true
+      pay_amt:
+        type: number
+        nullable: true
+      payment_date:
+        type: string
+        nullable: true
+      payment_ref:
+        type: string
+        nullable: true
+    required: [id]
+
+  MasterDataCompanyDetail:
+    allOf:
+      - $ref: "#/components/schemas/MasterDataCompanySummary"
+      - type: object
+        properties:
+          filings_by_year:
+            type: object
+            additionalProperties:
+              type: array
+              items:
+                $ref: "#/components/schemas/MasterDataCompanyFilingByYearItem"
+          customs_count:
+            type: integer
+        required: [filings_by_year, customs_count]
+
+  MasterDataFiling:
+    type: object
+    properties:
+      id:
+        type: integer
+      tin:
+        type: string
+      co_nm:
+        type: string
+      year:
+        type: integer
+        nullable: true
+      filing_type:
+        type: string
+      payment_date:
+        type: string
+        nullable: true
+      payment_ref:
+        type: string
+      barcd:
+        type: string
+      tax_category_code:
+        type: string
+      tax_category_name:
+        type: string
+      pay_amt:
+        type: number
+      total_amount:
+        type: number
+      due_date:
+        type: string
+        nullable: true
+      paid_date:
+        type: string
+        nullable: true
+      status:
+        type: string
+    required: [id, tin]
+
+  MasterDataCustomsEntry:
+    type: object
+    properties:
+      id:
+        type: integer
+      tin:
+        type: string
+      co_nm:
+        type: string
+      year:
+        type: integer
+        nullable: true
+      ide_typ_sad:
+        type: string
+        nullable: true
+      ide_reg_nbr:
+        type: string
+        nullable: true
+      ide_reg_dat:
+        type: string
+        nullable: true
+      ide_cuo_cod:
+        type: string
+        nullable: true
+      ide_cuo_nam:
+        type: string
+        nullable: true
+      gds_dsc_v:
+        type: string
+        nullable: true
+      tar_sup_qty:
+        type: number
+        nullable: true
+      vit_wgt_net:
+        type: number
+        nullable: true
+      totaltax:
+        type: number
+        nullable: true
+      total:
+        type: number
+        nullable: true
+      status:
+        type: string
+        nullable: true
+      raw:
+        type: object
+        additionalProperties: true
+        description: Raw customs row as stored in the LaoFiDA smart-tax table.
+    required: [id, tin]
+
+  MasterDataSummaryByYear:
+    type: object
+    properties:
+      year:
+        type: integer
+      total:
+        type: number
+      filing_count:
+        type: integer
+      company_count:
+        type: integer
+    required: [year, total, filing_count, company_count]
+
+  MasterDataSummaryTopCompany:
+    type: object
+    properties:
+      tin:
+        type: string
+      co_nm:
+        type: string
+      total_paid:
+        type: number
+      filing_count:
+        type: integer
+    required: [tin, co_nm, total_paid, filing_count]
+
+  MasterDataSummary:
+    type: object
+    properties:
+      total_paid:
+        type: number
+      total_companies:
+        type: integer
+      total_filings:
+        type: integer
+      total_customs:
+        type: integer
+      by_category:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataCategorySummary"
+      by_year:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataSummaryByYear"
+      top_companies:
+        type: array
+        items:
+          $ref: "#/components/schemas/MasterDataSummaryTopCompany"
+    required:
+      - total_paid
+      - total_companies
+      - total_filings
+      - total_customs
+      - by_category
+      - by_year
+      - top_companies
+
+  # ── resources.ts schemas ──────────────────────────────────────────────────
+  ResourceMineral:
+    type: object
+    properties:
+      id:
+        type: integer
+      nameLao:
+        type: string
+      nameEn:
+        type: string
+      code:
+        type: string
+      category:
+        type: string
+      unit:
+        type: string
+      status:
+        type: string
+        enum: [active, inactive]
+    required: [id, nameLao, nameEn, code, category, unit, status]
+
+  ResourceMineralCreateInput:
+    type: object
+    properties:
+      nameLao:
+        type: string
+      nameEn:
+        type: string
+      code:
+        type: string
+      category:
+        type: string
+      unit:
+        type: string
+      status:
+        type: string
+        enum: [active, inactive]
+        default: active
+
+  ResourceMineralUpdateInput:
+    type: object
+    properties:
+      nameLao:
+        type: string
+      nameEn:
+        type: string
+      code:
+        type: string
+      category:
+        type: string
+      unit:
+        type: string
+      status:
+        type: string
+        enum: [active, inactive]
+    additionalProperties: true
+
+  ResourceConcessionPayment:
+    type: object
+    properties:
+      id:
+        type: integer
+      companyId:
+        type: integer
+      companyName:
+        type: string
+        nullable: true
+      paymentType:
+        type: string
+      amount:
+        type: number
+      currency:
+        type: string
+      paymentDate:
+        type: string
+      dueDate:
+        type: string
+        nullable: true
+      status:
+        type: string
+        enum: [paid, pending, overdue]
+      receiptNo:
+        type: string
+        nullable: true
+      note:
+        type: string
+        nullable: true
+      createdAt:
+        type: string
+        format: date-time
+      updatedAt:
+        type: string
+        format: date-time
+        nullable: true
+    required: [id, companyId, paymentType, amount, currency, paymentDate, status, createdAt]
+
+  ResourceConcessionPaymentCreateInput:
+    type: object
+    properties:
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      paymentType:
+        type: string
+      amount:
+        type: number
+      currency:
+        type: string
+        default: USD
+      paymentDate:
+        type: string
+      dueDate:
+        type: string
+      status:
+        type: string
+        enum: [paid, pending, overdue]
+        default: pending
+      receiptNo:
+        type: string
+      note:
+        type: string
+
+  ResourceConcessionPaymentUpdateInput:
+    type: object
+    properties:
+      companyId:
+        type: integer
+      companyName:
+        type: string
+      paymentType:
+        type: string
+      amount:
+        type: number
+      currency:
+        type: string
+      paymentDate:
+        type: string
+      dueDate:
+        type: string
+      status:
+        type: string
+        enum: [paid, pending, overdue]
+      receiptNo:
+        type: string
+      note:
+        type: string
+    additionalProperties: true
+
+  ResourceIronOreConfig:
+    type: object
+    description: Freeform iron ore configuration; shape decided by the caller. Server stamps `updatedAt` on writes.
+    nullable: true
+    additionalProperties: true
+    properties:
+      updatedAt:
+        type: string
+        format: date-time
+
+  ResourceIronOrePrice:
+    type: object
+    properties:
+      price:
+        type: number
+      sourceA:
+        type: number
+      sourceB:
+        type: number
+      sourceC:
+        type: number
+      source58:
+        type: number
+      avg:
+        type: number
+      tier:
+        type: integer
+        minimum: 1
+        maximum: 6
+      qualityRange:
+        type: string
+        description: Lao-language tier label.
+      formula:
+        type: string
+      source:
+        type: string
+      fromCache:
+        type: boolean
+      error:
+        type: string
+        nullable: true
+        description: Set when live sources failed and fallback prices were used.
+    required:
+      - price
+      - sourceA
+      - sourceB
+      - sourceC
+      - source58
+      - avg
+      - tier
+      - qualityRange
+      - formula
+      - source
+      - fromCache
+
+  ResourceLmePrice:
+    type: object
+    properties:
+      price:
+        type: number
+      unit:
+        type: string
+        example: USD/mt
+      source:
+        type: string
+        description: "Yahoo/Stooq/Live (partial — N/5)/LME (fallback)."
+      fromCache:
+        type: boolean
+      fallback:
+        type: boolean
+        description: Only present when the final guard tripped and the fallback constant was returned.
+    required: [price, unit, source, fromCache]
+
+  ResourcePotashPrice:
+    type: object
+    properties:
+      yuanPrice:
+        type: number
+      cnyUsdRate:
+        type: number
+      usdPrice:
+        type: number
+      sourcePrice:
+        type: string
+      sourceRate:
+        type: string
+      fetchedAt:
+        type: integer
+        format: int64
+        description: Epoch milliseconds of the cache timestamp.
+      fromCache:
+        type: boolean
+    required:
+      - yuanPrice
+      - cnyUsdRate
+      - usdPrice
+      - sourcePrice
+      - sourceRate
+      - fetchedAt
+      - fromCache
+
+  ResourceGoldPrice:
+    type: object
+    properties:
+      bid:
+        type: number
+      ask:
+        type: number
+      spot:
+        type: number
+      source:
+        type: string
+      fetchedAt:
+        type: integer
+        format: int64
+        description: Epoch milliseconds of the cache timestamp.
+      fromCache:
+        type: boolean
+      fallback:
+        type: boolean
+        description: Only present (and true) when every upstream source failed and a hardcoded spot was returned.
+    required: [bid, ask, spot, source, fetchedAt, fromCache]
+
+  ResourceAdminMineralPriceMap:
+    type: object
+    description: Map of mineral type identifier → admin-defined price (USD/mt unless otherwise noted).
+    additionalProperties:
+      type: number
+
+  ResourceMineralPriceLookup:
+    type: object
+    properties:
+      price:
+        type: number
+      source:
+        type: string
+        example: "Admin (ລາຄາກຳນົດໂດຍ Admin)"
+      unit:
+        type: string
+        example: USD/mt
+      type:
+        type: string
+    required: [price, source, unit, type]
+
+  ResourceMineralPriceNotFound:
+    type: object
+    properties:
+      error:
+        type: string
+      type:
+        type: string
+      available:
+        type: array
+        items:
+          type: string
+    required: [error, type, available]

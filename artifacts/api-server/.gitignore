@@ -1,0 +1,11 @@
+node_modules/
+dist/
+logs/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.pnpm-store/
+coverage/
+.cache/

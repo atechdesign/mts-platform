@@ -1,0 +1,13 @@
+{
+  "login.title": "Mineral Tracking System",
+  "login.subtitle": "System for monitoring mineral operations",
+  "login.form.title": "Login",
+  "login.form.email_phone": "Email/Phone Number",
+  "login.form.email_phone_placeholder": "Enter your email or phone number",
+  "login.form.password": "Password",
+  "login.form.password_placeholder": "Enter your password",
+  "login.form.forgot_password": "Forgot password?",
+  "login.form.login_button": "Login",
+  "login.form.no_account": "Don't have an account yet?",
+  "login.form.register_here": "Register here"
+}

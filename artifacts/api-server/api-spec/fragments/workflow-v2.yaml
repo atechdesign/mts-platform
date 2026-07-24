@@ -1,0 +1,296 @@
+# Workflow v2 (Annual Plan / Quality Inspection / Movement) — shared API contract.
+# Locked with ADR 0006; full contract in docs/mts-workflow-v2-api-contract.md and
+# state machine in docs/mts-workflow-v2-state-machine.md.
+#
+# This fragment currently encodes the SHARED contract: the standard response
+# envelope, the C.1 status enums, the flat error, and the idempotency/version
+# parameters. Per-phase endpoint `paths:` are appended here as each flow ships
+# (Flow 01 in Phase 1, Flow 02 in Phase 3, Flow 03 in Phase 5). Assemble with
+#   node --import tsx scripts/assemble-openapi.ts
+# and `npm run openapi:check` fails if a fragment changed without re-assembling.
+
+schemas:
+  WorkflowV2SuccessEnvelope:
+    type: object
+    required: [status, data]
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data: {}
+    description: Standard single-resource success envelope for Workflow v2 endpoints.
+  WorkflowV2ListEnvelope:
+    type: object
+    required: [status, data, pagination]
+    properties:
+      status:
+        type: string
+        enum: [ok]
+      data:
+        type: array
+        items: {}
+      pagination:
+        type: object
+        required: [page, pageSize, total, totalPages, hasMore]
+        properties:
+          page: { type: integer }
+          pageSize: { type: integer }
+          total: { type: integer }
+          totalPages: { type: integer }
+          hasMore: { type: boolean }
+    description: Standard paginated-list success envelope for Workflow v2 endpoints.
+  WorkflowV2Error:
+    type: object
+    required: [error, message]
+    properties:
+      error:
+        type: string
+        enum:
+          - VALIDATION_ERROR
+          - UNAUTHENTICATED
+          - FORBIDDEN
+          - NOT_FOUND
+          - STALE_VERSION
+          - IDEMPOTENCY_KEY_REUSED
+          - CONFLICT
+          - BUSINESS_RULE_VIOLATION
+          - ANNUAL_PLAN_FEE_CONFIG_MISSING
+          - CONFIG_MISSING
+          - ATTACHMENT_INVALID
+          - PAYMENT_NOT_VERIFIED
+          - SESSION_LOCKED
+          - RATE_LIMITED
+          # Flow 04 — Conditional Transport Authorization
+          - TRANSPORT_SCENARIO_RULE_MISSING
+          - TRANSPORT_SCENARIO_RULE_AMBIGUOUS
+          - CLIENT_SCENARIO_OVERRIDE_FORBIDDEN
+          - TRANSPORT_PREREQUISITE_NOT_READY
+          - ADOPTED_CASE_FACTS_IMMUTABLE
+          # Flow 05 — Three-dimension Monitoring
+          - MONITORING_SOURCE_UNAUTHORIZED
+          - MONITORING_CORRELATION_AMBIGUOUS
+          # Flow 06 — Export Checkpoint Verification
+          - CHECKPOINT_ASSIGNMENT_REQUIRED
+          - CHECKPOINT_DOSSIER_STALE
+          - CHECKPOINT_CHECKLIST_INCOMPLETE
+          - CHECKPOINT_RELEASE_BLOCKED
+          - ONLINE_REVALIDATION_REQUIRED
+      message:
+        type: string
+      details:
+        type: object
+        additionalProperties: true
+    description: Flat error body for Workflow v2 endpoints (never a raw DB error).
+  AnnualPlanReviewStatus:
+    type: string
+    enum: [draft, pending_review, changes_requested, rejected, cancelled, approved]
+  AnnualPaymentOrderStatus:
+    type: string
+    enum: [created, pending, paid, failed, expired, cancelled, late_payment, refunded]
+  AnnualCertificateStatus:
+    type: string
+    enum: [not_ready, generating, issued, failed, revoked]
+  AnnualPlanPhase:
+    type: string
+    description: Derived, read-only projection — never an independent writable source of truth.
+    enum:
+      - review
+      - pending_payment
+      - payment_expired
+      - paid_pending_signature
+      - certificate_issued
+      - certificate_revoked
+  QualityInspectionStatus:
+    type: string
+    enum:
+      - draft
+      - pending_review
+      - changes_requested
+      - rejected
+      - cancelled
+      - waiting_inspection
+      - inspection_in_progress
+      - completed
+  QualityResultOutcome:
+    type: string
+    enum: [pending, passed, failed]
+  SalesDeclarationIssuanceStatus:
+    type: string
+    enum: [not_ready, pending, issued, failed]
+  MovementLegalStatus:
+    type: string
+    enum:
+      - awaiting_calculation
+      - calculation_data_entry
+      - calculation_signing
+      - awaiting_resource_payment
+      - obl_issued
+      - epermit_issued
+      - suspended
+      - revoked
+      - expired
+  ManifestFiscalStatus:
+    type: string
+    enum: [not_assessed, pending_review, approved, pending_payment, paid, ledger_posted, rejected, reversed]
+  MovementPhysicalStatus:
+    type: string
+    enum:
+      - planned
+      - approved
+      - departed
+      - in_transit
+      - checkpoint_arrived
+      - checkpoint_inspecting
+      - cleared
+      - held
+      - export_cleared
+      - export_exited
+      - destination_arrived
+      - closed
+      - cancelled
+
+  # ── Flow 04 — Conditional Transport Authorization (ADR 0006 E7) ──────────────
+  TransportScenarioCode:
+    type: string
+    description: Immutable, server-owned scenario decision. Company never sets this.
+    enum: [direct_permit, quality_required]
+  TransportMovementRequestStatus:
+    type: string
+    enum: [draft, pending_review, changes_requested, rejected, cancelled, accepted]
+  QualityRequirementStatus:
+    type: string
+    enum: [not_evaluated, not_required, required_pending, scheduled, passed, failed, expired]
+  TransportAuthorizationPhase:
+    type: string
+    description: Read-only projection from request + decision + optional Quality/payment/permit children.
+    enum:
+      - awaiting_decision
+      - awaiting_quality
+      - awaiting_quality_payment
+      - awaiting_technical_signature
+      - awaiting_resource_calculation
+      - awaiting_resource_signatures
+      - awaiting_resource_payment
+      - awaiting_obl
+      - awaiting_transport_tax
+      - ready_to_issue
+      - permit_issued
+      - blocked
+  TransportScenarioDecision:
+    type: object
+    required: [scenario, ruleId, ruleVersion, inputsHash, decidedAt]
+    description: >-
+      Server-produced, versioned scenario decision snapshot (ADR 0006 E7). The
+      API evaluates a published government rule against company-submitted facts;
+      a request payload that itself contains `scenario` or `inspection_required`
+      is rejected with CLIENT_SCENARIO_OVERRIDE_FORBIDDEN.
+    properties:
+      scenario:
+        $ref: "#/components/schemas/TransportScenarioCode"
+      ruleId:
+        type: string
+      ruleVersion:
+        type: integer
+      inputsHash:
+        type: string
+        description: SHA-256 of the canonical decision facts; also the decision dedupe key.
+      decidedAt:
+        type: string
+        format: date-time
+
+  # ── Flow 05 — Three-dimension Monitoring (ADR 0006 E8) ──────────────────────
+  MonitoringSourceFreshness:
+    type: string
+    enum: [live, stale, unavailable, not_configured]
+  MonitoringAlertSeverity:
+    type: string
+    description: Orange/red table-column projection only; an alert never changes transport state.
+    enum: [orange, red]
+  MonitoringAlertStatus:
+    type: string
+    enum: [open, acknowledged, resolved, false_positive]
+
+  # ── Flow 06 — Export Checkpoint Verification (ADR 0006 E9) ───────────────────
+  CheckpointClearanceStatus:
+    type: string
+    description: >-
+      Checkpoint child lifecycle. `export_cleared` then a separate `export_exited`
+      are distinct facts; failure never exits or posts destination/stockyard.
+    enum:
+      - approaching
+      - awaiting_vehicle
+      - arrived
+      - inspecting
+      - held
+      - export_cleared
+      - export_exited
+
+  # ── Shared — versioned formula plane (Task 0.5, ADR 0006 E10) ────────────────
+  WorkflowFormulaStatus:
+    type: string
+    enum: [draft, published, retired]
+  WorkflowFormulaVariable:
+    type: object
+    required: [name, type]
+    properties:
+      name:
+        type: string
+        description: snake_case; the safe evaluator may only reference declared variables.
+      type:
+        type: string
+        enum: [number]
+      unit:
+        type: string
+      description:
+        type: string
+  WorkflowFormulaVersion:
+    type: object
+    required: [id, moduleKey, version, expression, status, contentHash]
+    description: >-
+      One immutable (module, version) row. A published version is effective over
+      [effectiveFrom, effectiveTo); at most one published version is effective per
+      module at any instant. No in-place edit / hard-delete of a published version.
+    properties:
+      id: { type: string, format: uuid }
+      moduleKey:
+        type: string
+        enum: [annual_plan_certificate_fee, quality_inspection_fee, transport_authorization_tax]
+      version: { type: integer }
+      expression: { type: string }
+      variables:
+        type: array
+        items: { $ref: "#/components/schemas/WorkflowFormulaVariable" }
+      currency: { type: string, nullable: true }
+      unit: { type: string, nullable: true }
+      status: { $ref: "#/components/schemas/WorkflowFormulaStatus" }
+      effectiveFrom: { type: string, format: date-time, nullable: true }
+      effectiveTo: { type: string, format: date-time, nullable: true }
+      supersedesId: { type: string, format: uuid, nullable: true }
+      contentHash: { type: string }
+      publishedAt: { type: string, format: date-time, nullable: true }
+  WorkflowFormulaPreviewResult:
+    type: object
+    required: [inputs, output, contentHash]
+    description: Safe evaluation of a candidate formula; never persisted.
+    properties:
+      inputs:
+        type: object
+        additionalProperties: { type: number }
+      output: { type: number }
+      contentHash: { type: string }
+
+parameters:
+  IdempotencyKeyHeader:
+    name: Idempotency-Key
+    in: header
+    required: false
+    schema:
+      type: string
+    description: Per-aggregate+action idempotency key; a replay returns the prior result, never a duplicate side effect.
+  ExpectedVersionQuery:
+    name: expectedVersion
+    in: query
+    required: false
+    schema:
+      type: integer
+    description: Optimistic-concurrency guard; a mismatch returns 409 STALE_VERSION.

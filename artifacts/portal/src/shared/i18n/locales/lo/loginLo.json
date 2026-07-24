@@ -1,0 +1,13 @@
+{
+  "login.title": "Mineral Tracking System",
+  "login.subtitle": "ລະບົບຕິດຕາມແຮ່ທາດ",
+  "login.form.title": "ເຂົ້າສູ່ລະບົບ",
+  "login.form.email_phone": "ອີເມວ/ເບີໂທລະສັບ",
+  "login.form.email_phone_placeholder": "ໃສ່ອີເມວ ຫຼື ເບີໂທລະສັບຂອງທ່ານ",
+  "login.form.password": "ລະຫັດຜ່ານ",
+  "login.form.password_placeholder": "ໃສ່ລະຫັດຜ່ານຂອງທ່ານ",
+  "login.form.forgot_password": "ລືມລະຫັດຜ່ານ?",
+  "login.form.login_button": "ເຂົ້າສູ່ລະບົບ",
+  "login.form.no_account": "ທ່ານຍັງບໍ່ມີບັນຊີ ?",
+  "login.form.register_here": "ລົງທະບຽນທີ່ນີ້"
+}
